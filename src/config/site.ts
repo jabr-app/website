@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
   // Update these URLs when Play Store listing and GitHub Release are published
   siteUrl: 'https://jabr-app.pages.dev',
   playStoreUrl: 'https://play.google.com/store/apps/details?id=com.jabr.app',
-  githubReleasesUrl: 'https://github.com/jabr-app/jabr-android/releases/latest',
+  githubReleasesUrl: 'https://github.com/jabr-app/android/releases/latest',
   supportEmail: 'support@jabr-app.pages.dev',
   isStorePublished: false,
 } as const;
