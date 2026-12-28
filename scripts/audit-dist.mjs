@@ -1,0 +1,62 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const distDir = path.resolve('dist');
+const requiredFiles = [
+  'index.html',
+  'ar/index.html',
+  'en/index.html',
+  'ar/privacy/index.html',
+  'en/privacy/index.html',
+  'ar/download/index.html',
+  'en/download/index.html',
+  'ar/changelog/index.html',
+  'en/changelog/index.html',
+  '_headers',
+  '_redirects',
+  'robots.txt',
+  'sitemap-index.xml',
+  '.well-known/assetlinks.json',
+];
+
+let failed = false;
+for (const rel of requiredFiles) {
+  if (!fs.existsSync(path.join(distDir, rel))) {
+    console.error(`[audit] Missing required output file: ${rel}`);
+    failed = true;
+  }
+}
+
+const MAX_CF_BYTES = 25 * 1024 * 1024;
+let totalBytes = 0;
+let fileCount = 0;
+
+function walk(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walk(full);
+    } else {
+      fileCount += 1;
+      const size = fs.statSync(full).size;
+      totalBytes += size;
+      if (size > MAX_CF_BYTES) {
+        console.error(`[audit] Exceeds 25 MiB Cloudflare Pages limit: ${full} (${size} bytes)`);
+        failed = true;
+      }
+      if (entry.name.endsWith('.html')) {
+        const html = fs.readFileSync(full, 'utf8');
+        if (/fonts\.googleapis\.com|fonts\.gstatic\.com|googletagmanager\.com|google-analytics\.com/i.test(html)) {
+          console.error(`[audit] External tracker or font CDN detected in ${full}`);
+          failed = true;
+        }
+      }
+    }
+  }
+}
+
+walk(distDir);
+if (failed) process.exit(1);
+
+const totalMb = (totalBytes / (1024 * 1024)).toFixed(2);
+console.log(`[audit] Passed: ${fileCount} files, ${totalMb} MiB total, zero external trackers, all Cloudflare edge files present.`);

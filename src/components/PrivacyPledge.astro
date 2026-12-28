@@ -1,0 +1,36 @@
+---
+import { type Locale } from '../i18n/catalog';
+import { getDictionary, localizePath } from '../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<section class="section">
+  <div class="container">
+    <div class="pledge-box">
+      <span class="section-kicker" style="color:var(--brand-warm-gold-soft);">
+        {t.privacyPledge.kicker}
+      </span>
+      <h2>{t.privacyPledge.title}</h2>
+      <p style="max-inline-size:46rem;">{t.privacyPledge.body}</p>
+
+      <a class="btn btn--gold" href={localizePath(locale, 'privacy')}>
+        {t.privacyPledge.cta}
+      </a>
+
+      <div class="pledge-stats">
+        {t.privacyPledge.stats.map((stat) => (
+          <div class="pledge-stat">
+            <span class="pledge-stat__val tnum">{stat.value}</span>
+            <span>{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

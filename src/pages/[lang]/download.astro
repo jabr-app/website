@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SUPPORTED_LOCALES, type Locale } from '../../i18n/catalog';
+import { getDictionary } from '../../i18n/utils';
+import { SITE_CONFIG } from '../../config/site';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const t = getDictionary(lang);
+---
+
+<BaseLayout locale={lang} title={t.download.title} description={t.download.lead} subpath="download">
+  <section class="section">
+    <div class="container">
+      <header class="section-header">
+        <span class="section-kicker">Android • v{SITE_CONFIG.appVersion}</span>
+        <h1>{t.download.title}</h1>
+        <p class="section-lead">{t.download.lead}</p>
+      </header>
+
+      <div class="grid-auto" style="margin-block-end:2rem;">
+        <article class="card">
+          <h2>{t.download.playTitle}</h2>
+          <p style="margin-block-end:1.5rem;">{t.download.playBody}</p>
+          {SITE_CONFIG.isStorePublished ? (
+            <a class="btn btn--primary" href={SITE_CONFIG.playStoreUrl} rel="noopener noreferrer">
+              {t.download.playBtn}
+            </a>
+          ) : (
+            <span class="btn btn--secondary" aria-disabled="true" style="cursor:default;">
+              {t.download.playPending}
+            </span>
+          )}
+        </article>
+
+        <article class="card">
+          <h2>{t.download.apkTitle}</h2>
+          <p style="margin-block-end:1.5rem;">{t.download.apkBody}</p>
+          <a class="btn btn--gold" href={SITE_CONFIG.githubReleasesUrl} rel="noopener noreferrer">
+            {t.download.apkBtn}
+          </a>
+        </article>
+      </div>
+
+      <article class="card prose">
+        <h2>{t.download.specsTitle}</h2>
+        <ul>
+          {t.download.specs.map((spec) => (
+            <li class="tnum">{spec}</li>
+          ))}
+        </ul>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

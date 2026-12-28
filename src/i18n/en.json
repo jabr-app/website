@@ -1,0 +1,149 @@
+{
+  "siteTitle": "Jabr (جَبْر) — Your Calm Offline Qada Prayer Companion",
+  "siteDescription": "A 100% free, completely offline Android app to estimate, organize, and steadily complete missed prayers (Qada) without accounts, ads, or internet permission.",
+  "skipToContent": "Skip to main content",
+  "nav": {
+    "home": "Home",
+    "download": "Download",
+    "privacy": "Privacy Policy",
+    "changelog": "Changelog",
+    "menu": "Menu",
+    "switchThemeToDark": "Switch to dark theme",
+    "switchThemeToLight": "Switch to light theme",
+    "switchLangLabel": "العربية"
+  },
+  "hero": {
+    "kicker": "Jabr • Version 2.0",
+    "title": "Your calm companion for completing missed prayers",
+    "subtitle": "Estimate missed prayers in natural years and months, set a sustainable daily pace, and log quietly—with zero accounts, zero ads, and zero internet permissions.",
+    "trust": [
+      "100% Offline",
+      "No Accounts or Tracking",
+      "Free & Ad-Free"
+    ],
+    "ctaPrimary": "Get Jabr for Android",
+    "ctaSecondary": "Preview Daily Pace",
+    "preview": {
+      "headerDate": "Today's Wird • 5 Qada Prayers",
+      "ringLabel": "Daily Goal",
+      "remaining": "~14 mins remaining",
+      "slots": [
+        { "name": "After Dhuhr", "status": "Active now", "action": "+1 Done" },
+        { "name": "After Asr", "status": "Up next", "action": "2:30 PM" },
+        { "name": "After Fajr", "status": "Completed ✓", "action": "Done" }
+      ]
+    }
+  },
+  "features": {
+    "kicker": "Quiet Luxury Ergonomics",
+    "title": "Everything you need for steady, peaceful progress",
+    "lead": "Instead of overwhelming totals or guilt-inducing alerts, Jabr focuses on realistic daily steps built around your real schedule.",
+    "items": [
+      {
+        "title": "Smart Qada Estimator",
+        "body": "Estimate years of missed prayers effortlessly—including automatic menstrual excuse deduction—displayed in human years and months rather than confusing raw numbers."
+      },
+      {
+        "title": "Offline Prayer Engine & Reminders",
+        "body": "Built-in astronomical calculator supporting 10 calculation methods and an offline city catalog, with a one-tap Done action straight from notifications."
+      },
+      {
+        "title": "Guilt-Free Flexibility",
+        "body": "Pray after each obligatory prayer or in a single evening session, with Excuse Mode and Streak Freeze days that protect your rhythm without pressure."
+      },
+      {
+        "title": "Privacy-Preserving Share Cards",
+        "body": "Celebrate milestones or share gentle reminders in luxury 9:16 and 1:1 cards that never reveal your remaining Qada count and require zero storage permissions."
+      },
+      {
+        "title": "Live Prayer Style Timer",
+        "body": "Choose between essential pillars or full Sunnahs and immediately see your daily time commitment in minutes and projected completion date."
+      },
+      {
+        "title": "Local-Only JSON Backups",
+        "body": "Your balances stay strictly on-device in Room and DataStore, with optional manual JSON export/import through Android's Storage Access Framework."
+      }
+    ]
+  },
+  "calculator": {
+    "kicker": "Interactive Preview",
+    "title": "How long does your daily commitment take?",
+    "lead": "Adjust the sliders to preview a calm daily Qada plan using Jabr's core math (an estimate preview—the full calculator runs offline inside the app).",
+    "yearsLabel": "Estimated missed years",
+    "paceLabel": "Qada prayers per day",
+    "styleLabel": "Minutes per prayer",
+    "yearsUnit": "yrs",
+    "prayersUnit": "prayers / day",
+    "minsUnit": "min",
+    "outTotal": "Total prayers",
+    "outDailyTime": "Estimated daily time",
+    "outDuration": "Projected completion"
+  },
+  "privacyPledge": {
+    "kicker": "Absolute Privacy Pledge",
+    "title": "Privacy is not a toggle—it is the architecture",
+    "body": "Jabr explicitly removes `android.permission.INTERNET` at the manifest level. Your prayers, history, and personal journey remain strictly between you and Allah, never leaving your phone.",
+    "cta": "Read Full Privacy Policy",
+    "stats": [
+      { "value": "0", "label": "Accounts or sign-ups" },
+      { "value": "0", "label": "Trackers, SDKs, or ads" },
+      { "value": "28", "label": "Offline app languages" }
+    ]
+  },
+  "quote": {
+    "text": "“The most beloved deeds to Allah are those done consistently, even if small.”",
+    "caption": "The Jabr philosophy: one calm, steady step each day until your balance is fulfilled."
+  },
+  "faq": {
+    "kicker": "Frequently Asked Questions",
+    "title": "Clear, straightforward answers",
+    "items": [
+      {
+        "q": "Does Jabr ever require an internet connection?",
+        "a": "No. Jabr works 100% offline from installation—including prayer time calculations, the city catalog, Hijri dates, and local JSON backups."
+      },
+      {
+        "q": "How do I move my data to a new phone?",
+        "a": "Export an encrypted-free local JSON backup from Settings using Android's native Storage Access Framework (SAF), and import it on your new device—no cloud servers involved."
+      },
+      {
+        "q": "Does Jabr support Witr prayer?",
+        "a": "Yes. Witr is an optional toggle inside Settings that updates your balance and totals whenever enabled."
+      },
+      {
+        "q": "What Android versions are supported?",
+        "a": "Jabr supports Android 8.0 (API 26) and higher."
+      }
+    ]
+  },
+  "download": {
+    "title": "Download Jabr",
+    "lead": "Begin your calm journey of completing missed prayers—free, offline, and private.",
+    "playTitle": "Google Play Store",
+    "playBody": "Automatic updates and Play Store verification (v2.0.0 — Android 8.0+).",
+    "playBtn": "Get it on Google Play",
+    "playPending": "Coming soon to Google Play",
+    "apkTitle": "Direct Signed APK",
+    "apkBody": "Published via GitHub Releases with SHA-256 verification for direct sideloading.",
+    "apkBtn": "View GitHub Releases",
+    "specsTitle": "Technical Specifications",
+    "specs": [
+      "Package ID: com.jabr.app",
+      "Minimum OS: Android 8.0 (API 26)",
+      "Permissions: Optional notifications + optional one-time coarse location",
+      "Internet Permission: Permanently removed from manifest"
+    ]
+  },
+  "privacyPage": {
+    "title": "Privacy Policy",
+    "lead": "Transparent disclosure aligned with Google Play Data Safety: Jabr collects and transmits zero user data."
+  },
+  "changelogPage": {
+    "title": "Release Changelog",
+    "lead": "Transparent version history for Jabr Android releases."
+  },
+  "footer": {
+    "copy": "© Jabr (جَبْر) — Independent offline Qada prayer companion.",
+    "note": "This website itself uses zero cookies and zero third-party analytics."
+  }
+}

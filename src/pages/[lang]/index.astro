@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSection from '../../components/HeroSection.astro';
+import FeatureGrid from '../../components/FeatureGrid.astro';
+import QadaPreviewCalculator from '../../components/QadaPreviewCalculator.astro';
+import PrivacyPledge from '../../components/PrivacyPledge.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { SUPPORTED_LOCALES, type Locale } from '../../i18n/catalog';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+---
+
+<BaseLayout locale={lang} subpath="">
+  <HeroSection locale={lang} />
+  <FeatureGrid locale={lang} />
+  <QadaPreviewCalculator locale={lang} />
+  <PrivacyPledge locale={lang} />
+  <FaqAccordion locale={lang} />
+</BaseLayout>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jabr-app.pages.dev/sitemap-index.xml

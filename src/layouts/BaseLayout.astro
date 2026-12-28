@@ -1,0 +1,193 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SUPPORTED_LOCALES, type Locale } from '../i18n/catalog';
+import { getDictionary, getLocaleMeta, localizePath } from '../i18n/utils';
+import { SITE_CONFIG } from '../config/site';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/components.css';
+
+export interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  subpath?: string;
+}
+
+const { locale, title, description, subpath = '' } = Astro.props;
+const meta = getLocaleMeta(locale);
+const t = getDictionary(locale);
+
+const pageTitle = title ? `${title} — ${locale === 'ar' ? SITE_CONFIG.appNameAr : SITE_CONFIG.appNameEn}` : t.siteTitle;
+const pageDescription = description ?? t.siteDescription;
+const canonicalUrl = new URL(localizePath(locale, subpath), SITE_CONFIG.siteUrl).toString();
+const ogImageUrl = new URL('/brand/jabr-og-card.png', SITE_CONFIG.siteUrl).toString();
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Jabr (جَبْر)',
+  operatingSystem: 'Android 8.0+',
+  applicationCategory: 'LifestyleApplication',
+  inLanguage: ['ar', 'en'],
+  softwareVersion: SITE_CONFIG.appVersion,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description: pageDescription,
+  url: canonicalUrl,
+};
+---
+
+<!doctype html>
+<html lang={meta.htmlLang} dir={meta.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        var stored = localStorage.getItem('color-scheme');
+        if (stored === 'light' || stored === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = stored;
+        }
+      } catch (e) {}
+    </script>
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {SUPPORTED_LOCALES.map((loc) => (
+      <link
+        rel="alternate"
+        hreflang={loc}
+        href={new URL(localizePath(loc, subpath), SITE_CONFIG.siteUrl).toString()}
+      />
+    ))}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(localizePath('ar', subpath), SITE_CONFIG.siteUrl).toString()}
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/brand/jabr-icon-512.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{t.skipToContent}</a>
+    <SiteHeader locale={locale} subpath={subpath} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} />
+
+    <script>
+      // 1. Two-state color-scheme toggle (system default vs opposite override)
+      const metaScheme = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+      const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+      const getSystemScheme = () => (darkMedia.matches ? 'dark' : 'light');
+
+      const syncThemeLabel = () => {
+        if (!themeBtn || !metaScheme) return;
+        const current = metaScheme.content === 'dark' || metaScheme.content === 'light'
+          ? metaScheme.content
+          : getSystemScheme();
+        const nextLabel = current === 'dark'
+          ? themeBtn.dataset.labelLight
+          : themeBtn.dataset.labelDark;
+        if (nextLabel) themeBtn.setAttribute('aria-label', nextLabel);
+      };
+
+      themeBtn?.addEventListener('click', () => {
+        if (!metaScheme) return;
+        const system = getSystemScheme();
+        const rendered = metaScheme.content === 'dark' || metaScheme.content === 'light'
+          ? metaScheme.content
+          : system;
+        const target = rendered === 'dark' ? 'light' : 'dark';
+
+        try {
+          if (target === system) {
+            localStorage.removeItem('color-scheme');
+            metaScheme.content = 'light dark';
+          } else {
+            localStorage.setItem('color-scheme', target);
+            metaScheme.content = target;
+          }
+        } catch {
+          metaScheme.content = target === system ? 'light dark' : target;
+        }
+        syncThemeLabel();
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key !== 'color-scheme' || !metaScheme) return;
+        metaScheme.content = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : 'light dark';
+        syncThemeLabel();
+      });
+
+      darkMedia.addEventListener('change', syncThemeLabel);
+      syncThemeLabel();
+
+      // 2. Adaptive Single-Tree Site Navigation (popover when collapsed, inline when fits)
+      const header = document.querySelector<HTMLElement>('.site-header');
+      const inner = header?.querySelector<HTMLElement>('.header-inner');
+      const menu = header?.querySelector<HTMLElement>('#site-menu');
+      let lastWidth = 0;
+
+      const updateNavLayout = () => {
+        if (!header || !inner || !menu) return;
+        const wasOpen = menu.matches(':popover-open');
+        const currentWidth = header.clientWidth;
+
+        if (!header.classList.contains('is-wide') && currentWidth <= lastWidth && lastWidth !== 0) {
+          return;
+        }
+        lastWidth = currentWidth;
+
+        header.classList.add('is-measuring');
+        header.classList.add('is-wide');
+        menu.removeAttribute('popover');
+
+        const fits = inner.scrollWidth <= inner.clientWidth;
+
+        if (!fits) {
+          header.classList.remove('is-wide');
+          menu.setAttribute('popover', 'auto');
+          if (wasOpen && typeof menu.showPopover === 'function') {
+            try { menu.showPopover(); } catch {}
+          }
+        }
+
+        requestAnimationFrame(() => header.classList.remove('is-measuring'));
+      };
+
+      if (header && inner && menu) {
+        const ro = new ResizeObserver(updateNavLayout);
+        ro.observe(header);
+        ro.observe(menu);
+        document.fonts?.ready?.then(updateNavLayout);
+        updateNavLayout();
+      }
+    </script>
+  </body>
+</html>

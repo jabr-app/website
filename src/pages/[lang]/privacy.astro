@@ -1,0 +1,28 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SUPPORTED_LOCALES, type Locale } from '../../i18n/catalog';
+import { getDictionary } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const t = getDictionary(lang);
+const entry = await getEntry('legal', `${lang}/privacy`);
+const { Content } = await entry!.render();
+---
+
+<BaseLayout locale={lang} title={t.privacyPage.title} description={t.privacyPage.lead} subpath="privacy">
+  <section class="section">
+    <div class="container prose">
+      <span class="section-kicker">{t.nav.privacy}</span>
+      <h1>{t.privacyPage.title}</h1>
+      <p class="section-lead" style="margin-block-end:2rem;">{t.privacyPage.lead}</p>
+      <div class="card">
+        <Content />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

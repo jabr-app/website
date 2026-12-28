@@ -1,0 +1,34 @@
+---
+import JabrEmblem from './JabrEmblem.astro';
+import { getOtherLocale, type Locale } from '../i18n/catalog';
+import { getDictionary, localizePath } from '../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const otherLocale = getOtherLocale(locale);
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-block-end:0.5rem;">
+        <span class="brand-badge">
+          <JabrEmblem size={28} decorative={true} />
+        </span>
+        <strong>{t.footer.copy}</strong>
+      </div>
+      <p style="margin:0;color:var(--color-text-muted);font-size:0.875rem;">{t.footer.note}</p>
+    </div>
+
+    <ul class="footer-links">
+      <li><a href={localizePath(locale, 'download')}>{t.nav.download}</a></li>
+      <li><a href={localizePath(locale, 'privacy')}>{t.nav.privacy}</a></li>
+      <li><a href={localizePath(locale, 'changelog')}>{t.nav.changelog}</a></li>
+      <li><a href={localizePath(otherLocale, '')} hreflang={otherLocale}>{t.nav.switchLangLabel}</a></li>
+    </ul>
+  </div>
+</footer>

@@ -1,0 +1,148 @@
+/* Self-hosted Jabr v2.0 Brand Typography (Zero external Google Fonts requests) */
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("/fonts/ibm_plex_sans_arabic_regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("/fonts/ibm_plex_sans_arabic_semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("/fonts/ibm_plex_sans_arabic_bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus_jakarta_sans_regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus_jakarta_sans_semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus_jakarta_sans_bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amiri";
+  src: url("/fonts/amiri_regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amiri";
+  src: url("/fonts/amiri_bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Reem Kufi";
+  src: url("/fonts/reem_kufi_bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Follow system preference by default, sync <meta name="color-scheme"> override */
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Official Brand Palette v2.0 */
+  --brand-deep-emerald: #0F3D2E;
+  --brand-emerald-green: #1E6B52;
+  --brand-emerald-bright: #36A882;
+  --brand-warm-sand-gold: #C89B54;
+  --brand-warm-gold-soft: #E2B96F;
+  --brand-warm-off-white: #E6E2D8;
+
+  /* Raw Light / Dark Surface Tokens */
+  --bg-page-light: #F5F8F6;
+  --bg-page-dark: #0D1412;
+  --bg-surface-light: #FFFFFF;
+  --bg-surface-dark: #13201C;
+  --bg-surface-muted-light: #EBF2EE;
+  --bg-surface-muted-dark: #172823;
+
+  --text-main-light: #10201B;
+  --text-main-dark: #E6E2D8;
+  --text-muted-light: #415A51;
+  --text-muted-dark: #A9BDB5;
+
+  --border-subtle-light: rgba(15, 61, 46, 0.14);
+  --border-subtle-dark: rgba(230, 226, 216, 0.14);
+
+  --accent-primary-light: #1E6B52;
+  --accent-primary-dark: #36A882;
+  --accent-on-primary-light: #FFFFFF;
+  --accent-on-primary-dark: #072219;
+  --accent-gold-text-light: #8A6220;
+  --accent-gold-text-dark: #E2B96F;
+
+  /* Adaptive Semantic Tokens */
+  --color-bg: light-dark(var(--bg-page-light), var(--bg-page-dark));
+  --color-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+  --color-surface-muted: light-dark(var(--bg-surface-muted-light), var(--bg-surface-muted-dark));
+  --color-text: light-dark(var(--text-main-light), var(--text-main-dark));
+  --color-text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+  --color-border: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+  --color-primary: light-dark(var(--accent-primary-light), var(--accent-primary-dark));
+  --color-on-primary: light-dark(var(--accent-on-primary-light), var(--accent-on-primary-dark));
+  --color-gold-text: light-dark(var(--accent-gold-text-light), var(--accent-gold-text-dark));
+
+  /* Typography */
+  --font-arabic: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-latin: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-spiritual: "Amiri", "IBM Plex Sans Arabic", Georgia, serif;
+  --font-display-kufi: "Reem Kufi", "IBM Plex Sans Arabic", sans-serif;
+  --font-sans: var(--font-latin);
+
+  /* Radii & Ergonomics */
+  --radius-card: 1.5rem;
+  --radius-cta: 0.9375rem;
+  --radius-pill: 999px;
+  --touch-min: 3rem;
+
+  /* Spacing & Layout */
+  --container-max: 72rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+
+  /* Native browser UI theming */
+  accent-color: var(--color-primary);
+  scrollbar-color: light-dark(#6A877D, #3A5E52) light-dark(#E6EDE9, #101B17);
+}

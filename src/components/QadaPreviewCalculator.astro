@@ -1,0 +1,136 @@
+---
+import { type Locale } from '../i18n/catalog';
+import { getDictionary } from '../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<section id="qada-calculator" class="section section--tinted">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-kicker">{t.calculator.kicker}</span>
+      <h2>{t.calculator.title}</h2>
+      <p class="section-lead">{t.calculator.lead}</p>
+    </header>
+
+    <div
+      class="calc-panel"
+      data-qada-calc
+      data-locale={locale}
+      data-years-unit={t.calculator.yearsUnit}
+      data-prayers-unit={t.calculator.prayersUnit}
+      data-mins-unit={t.calculator.minsUnit}
+    >
+      <div class="calc-controls">
+        <div class="field">
+          <label for="calc-years">
+            {t.calculator.yearsLabel}:
+            <strong class="tnum" data-years-display>5 {t.calculator.yearsUnit}</strong>
+          </label>
+          <input id="calc-years" type="range" min="1" max="30" value="5" data-input-years />
+        </div>
+
+        <div class="field">
+          <label for="calc-pace">
+            {t.calculator.paceLabel}:
+            <strong class="tnum" data-pace-display>5 {t.calculator.prayersUnit}</strong>
+          </label>
+          <input id="calc-pace" type="range" min="1" max="25" value="5" data-input-pace />
+        </div>
+
+        <div class="field">
+          <label for="calc-mins">
+            {t.calculator.styleLabel}:
+            <strong class="tnum" data-mins-display>2.5 {t.calculator.minsUnit}</strong>
+          </label>
+          <input id="calc-mins" type="range" min="1.5" max="6" step="0.5" value="2.5" data-input-mins />
+        </div>
+      </div>
+
+      <div class="calc-output" aria-live="polite">
+        <div>
+          <span class="calc-metric__label">{t.calculator.outTotal}</span>
+          <span class="calc-metric__value tnum" data-out-total>9,125</span>
+        </div>
+        <div>
+          <span class="calc-metric__label">{t.calculator.outDailyTime}</span>
+          <span class="calc-metric__value tnum" data-out-time>~13 {t.calculator.minsUnit}</span>
+        </div>
+        <div>
+          <span class="calc-metric__label">{t.calculator.outDuration}</span>
+          <span class="calc-metric__value tnum" data-out-duration>
+            {locale === 'ar' ? '5 سنوات' : '5 years'}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const panel = document.querySelector<HTMLElement>('[data-qada-calc]');
+  if (panel) {
+    const locale = panel.dataset.locale === 'ar' ? 'ar' : 'en';
+    const yearsUnit = panel.dataset.yearsUnit ?? '';
+    const prayersUnit = panel.dataset.prayersUnit ?? '';
+    const minsUnit = panel.dataset.minsUnit ?? '';
+
+    const yearsInput = panel.querySelector<HTMLInputElement>('[data-input-years]');
+    const paceInput = panel.querySelector<HTMLInputElement>('[data-input-pace]');
+    const minsInput = panel.querySelector<HTMLInputElement>('[data-input-mins]');
+
+    const yearsDisplay = panel.querySelector('[data-years-display]');
+    const paceDisplay = panel.querySelector('[data-pace-display]');
+    const minsDisplay = panel.querySelector('[data-mins-display]');
+
+    const outTotal = panel.querySelector('[data-out-total]');
+    const outTime = panel.querySelector('[data-out-time]');
+    const outDuration = panel.querySelector('[data-out-duration]');
+
+    const formatDuration = (totalDays: number) => {
+      const years = Math.floor(totalDays / 365);
+      const remAfterYears = totalDays % 365;
+      const months = Math.floor(remAfterYears / 30);
+
+      if (locale === 'ar') {
+        const yText = years > 0 ? (years === 1 ? 'سنة واحدة' : years === 2 ? 'سنتان' : years <= 10 ? `${years} سنوات` : `${years} سنة`) : '';
+        const mText = months > 0 ? (months === 1 ? 'شهر واحد' : months === 2 ? 'شهران' : months <= 10 ? `${months} أشهر` : `${months} شهراً`) : '';
+        if (yText && mText) return `${yText} و ${mText}`;
+        return yText || mText || 'أقل من شهر';
+      }
+
+      const yText = years > 0 ? `${years} ${years === 1 ? 'year' : 'years'}` : '';
+      const mText = months > 0 ? `${months} ${months === 1 ? 'month' : 'months'}` : '';
+      if (yText && mText) return `${yText}, ${mText}`;
+      return yText || mText || 'Under 1 month';
+    };
+
+    const recalc = () => {
+      const years = Number(yearsInput?.value ?? 5);
+      const pace = Number(paceInput?.value ?? 5);
+      const mins = Number(minsInput?.value ?? 2.5);
+
+      const totalPrayers = Math.round(years * 365 * 5);
+      const dailyMinutes = Math.round(pace * mins);
+      const totalDays = Math.ceil(totalPrayers / Math.max(pace, 1));
+
+      if (yearsDisplay) yearsDisplay.textContent = `${years} ${yearsUnit}`;
+      if (paceDisplay) paceDisplay.textContent = `${pace} ${prayersUnit}`;
+      if (minsDisplay) minsDisplay.textContent = `${mins} ${minsUnit}`;
+
+      if (outTotal) outTotal.textContent = totalPrayers.toLocaleString(locale === 'ar' ? 'ar-EG' : 'en-US');
+      if (outTime) outTime.textContent = `~${dailyMinutes} ${minsUnit}`;
+      if (outDuration) outDuration.textContent = formatDuration(totalDays);
+    };
+
+    yearsInput?.addEventListener('input', recalc);
+    paceInput?.addEventListener('input', recalc);
+    minsInput?.addEventListener('input', recalc);
+    recalc();
+  }
+</script>

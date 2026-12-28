@@ -1,0 +1,7 @@
+# Convenience shorthand routes -> canonical Arabic entrypoints
+/privacy      /ar/privacy/    301
+/privacy/     /ar/privacy/    301
+/download     /ar/download/   302
+/download/    /ar/download/   302
+/changelog    /ar/changelog/  302
+/changelog/   /ar/changelog/  302

@@ -1,0 +1,33 @@
+---
+import { type Locale } from '../i18n/catalog';
+import { getDictionary } from '../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<section class="section">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-kicker">{t.features.kicker}</span>
+      <h2>{t.features.title}</h2>
+      <p class="section-lead">{t.features.lead}</p>
+    </header>
+
+    <div class="grid-auto">
+      {t.features.items.map((item, idx) => (
+        <article class="card">
+          <div class="card__icon tnum" aria-hidden="true">
+            <strong>0{idx + 1}</strong>
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

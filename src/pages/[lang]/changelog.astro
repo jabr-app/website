@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SUPPORTED_LOCALES, type Locale } from '../../i18n/catalog';
+import { getDictionary } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const t = getDictionary(lang);
+
+const releases = (await getCollection('releases', ({ data }) => data.locale === lang))
+  .sort((a, b) => b.data.releaseDate.localeCompare(a.data.releaseDate));
+
+const renderedReleases = await Promise.all(
+  releases.map(async (entry) => ({
+    entry,
+    rendered: await entry.render(),
+  }))
+);
+---
+
+<BaseLayout locale={lang} title={t.changelogPage.title} description={t.changelogPage.lead} subpath="changelog">
+  <section class="section">
+    <div class="container prose">
+      <span class="section-kicker">{t.nav.changelog}</span>
+      <h1>{t.changelogPage.title}</h1>
+      <p class="section-lead" style="margin-block-end:2rem;">{t.changelogPage.lead}</p>
+
+      <div style="display:grid;gap:1.5rem;">
+        {renderedReleases.map(({ entry, rendered: { Content } }) => (
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-block-end:0.75rem;">
+              <span class="hero__tagline tnum">v{entry.data.version}</span>
+              <time class="tnum" datetime={entry.data.releaseDate} style="color:var(--color-text-muted);font-size:0.875rem;">
+                {entry.data.releaseDate}
+              </time>
+            </div>
+            <h2>{entry.data.title}</h2>
+            <Content />
+            <ul>
+              {entry.data.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

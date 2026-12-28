@@ -1,0 +1,95 @@
+---
+import JabrEmblem from './JabrEmblem.astro';
+import { type Locale } from '../i18n/catalog';
+import { getDictionary, localizePath } from '../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<section class="hero">
+  <svg class="hero__pattern" viewBox="0 0 1200 600" width="1200" height="600" aria-hidden="true">
+    <circle cx="960" cy="180" r="240" fill="none" stroke="#C89B54" stroke-width="1.5" />
+    <circle cx="960" cy="180" r="180" fill="none" stroke="#E6E2D8" stroke-width="1" />
+    <circle cx="200" cy="480" r="210" fill="none" stroke="#E6E2D8" stroke-width="1" />
+  </svg>
+
+  <div class="container hero__content grid-2">
+    <div>
+      <div class="hero__lockup">
+        <JabrEmblem size={56} decorative={true} />
+        <span class="hero__tagline">{t.hero.kicker}</span>
+      </div>
+
+      <h1>{t.hero.title}</h1>
+      <p class="hero__lead">{t.hero.subtitle}</p>
+
+      <ul class="hero__trust">
+        {t.hero.trust.map((item) => (
+          <li class="trust-pill">
+            <span aria-hidden="true" style="color:var(--brand-warm-gold-soft);">✦</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="hero__actions">
+        <a class="btn btn--gold" href={localizePath(locale, 'download')}>
+          <span>{t.hero.ctaPrimary}</span>
+        </a>
+        <a class="btn btn--outline-dark" href="#qada-calculator">
+          <span>{t.hero.ctaSecondary}</span>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <aside class="device-frame" aria-label={t.hero.preview.headerDate}>
+        <div class="device-frame__top">
+          <span>{t.hero.preview.headerDate}</span>
+          <span class="tnum" style="color:var(--brand-warm-gold-soft);">🌿 14</span>
+        </div>
+
+        <div class="device-ring-card">
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(230,226,216,0.18)" stroke-width="6" />
+            <circle
+              cx="32"
+              cy="32"
+              r="26"
+              fill="none"
+              stroke="#E6E2D8"
+              stroke-width="6"
+              stroke-dasharray="163.36"
+              stroke-dashoffset="65"
+              transform="rotate(-90 32 32)"
+            />
+            <text x="32" y="37" text-anchor="middle" fill="#E6E2D8" font-size="14" font-weight="700">60%</text>
+          </svg>
+          <div>
+            <strong style="display:block;font-size:1.0625rem;">{t.hero.preview.ringLabel}</strong>
+            <span class="tnum" style="font-size:0.875rem;color:rgba(230,226,216,0.78);">
+              {t.hero.preview.remaining}
+            </span>
+          </div>
+        </div>
+
+        <ul class="device-slot-list">
+          {t.hero.preview.slots.map((slot, idx) => (
+            <li class={`device-slot ${idx === 0 ? 'device-slot--active' : ''}`}>
+              <div>
+                <strong style="display:block;">{slot.name}</strong>
+                <span style="font-size:0.8125rem;color:rgba(230,226,216,0.7);">{slot.status}</span>
+              </div>
+              <span class="device-slot__badge tnum">{slot.action}</span>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>

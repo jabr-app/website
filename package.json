@@ -1,0 +1,19 @@
+{
+  "name": "jabr-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official zero-tracker, offline-aligned bilingual website for Jabr (جَبْر) — Qada Prayer Companion.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "audit:dist": "node scripts/audit-dist.mjs",
+    "verify": "node scripts/check-i18n.mjs && astro build && node scripts/audit-dist.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.0",
+    "astro": "^5.17.1"
+  }
+}
