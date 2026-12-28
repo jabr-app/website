@@ -1,6 +1,4 @@
-/*
-  Cloudflare Pages Edge Headers — Privacy & Security by Architecture
-*/
+# Cloudflare Pages Edge Headers — Privacy & Security by Architecture
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
