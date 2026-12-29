@@ -1118,7 +1118,9 @@
 .footer-links a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-block-size: var(--touch-min);
+  min-inline-size: var(--touch-min);
   text-decoration: none;
   color: var(--color-text-muted);
   font-weight: 500;
