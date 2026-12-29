@@ -13,7 +13,7 @@
     "verify": "node scripts/check-i18n.mjs && astro build && node scripts/audit-dist.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.0",
-    "astro": "^5.17.1"
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.4"
   }
 }

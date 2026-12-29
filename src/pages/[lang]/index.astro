@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroSection from '../../components/HeroSection.astro';
 import FeatureGrid from '../../components/FeatureGrid.astro';
+import AppShowcase from '../../components/AppShowcase.astro';
 import QadaPreviewCalculator from '../../components/QadaPreviewCalculator.astro';
 import PrivacyPledge from '../../components/PrivacyPledge.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
@@ -17,6 +18,7 @@ const { lang } = Astro.params as { lang: Locale };
 <BaseLayout locale={lang} subpath="">
   <HeroSection locale={lang} />
   <FeatureGrid locale={lang} />
+  <AppShowcase locale={lang} />
   <QadaPreviewCalculator locale={lang} />
   <PrivacyPledge locale={lang} />
   <FaqAccordion locale={lang} />

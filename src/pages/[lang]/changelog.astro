@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SUPPORTED_LOCALES, type Locale } from '../../i18n/catalog';
 import { getDictionary } from '../../i18n/utils';
@@ -17,7 +17,7 @@ const releases = (await getCollection('releases', ({ data }) => data.locale === 
 const renderedReleases = await Promise.all(
   releases.map(async (entry) => ({
     entry,
-    rendered: await entry.render(),
+    rendered: await render(entry),
   }))
 );
 ---

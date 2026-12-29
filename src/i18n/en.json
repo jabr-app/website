@@ -65,6 +65,37 @@
       }
     ]
   },
+  "showcase": {
+    "kicker": "Inside the App",
+    "title": "Four screens designed for calm clarity",
+    "lead": "Built around Quiet Luxury ergonomics with 48dp thumb-friendly targets, tabular numerals, and seamless RTL/LTR support.",
+    "screens": [
+      {
+        "tag": "Smart Onboarding",
+        "title": "Natural Years & Months",
+        "desc": "Estimate missed prayers in human durations with automatic menstrual excuse deduction.",
+        "metric": "5 yrs, 4 mos"
+      },
+      {
+        "tag": "Prayer Style",
+        "title": "Live Arkan & Sunnah Timer",
+        "desc": "Toggle Sunnah elements to see your real daily time commitment in minutes.",
+        "metric": "~2.1 min / prayer"
+      },
+      {
+        "tag": "Journey & Streak",
+        "title": "30-Day Heatmap + Freeze",
+        "desc": "Track monthly consistency with guilt-free Streak Freeze and Excuse Mode.",
+        "metric": "🌿 14-day streak • 🛡️ 2"
+      },
+      {
+        "tag": "Share Card Studio",
+        "title": "Zero-Exposure Milestones",
+        "desc": "Export 9:16 & 1:1 luxury cards that celebrate progress without ever revealing remaining Qada counts.",
+        "metric": "0 storage permissions"
+      }
+    ]
+  },
   "calculator": {
     "kicker": "Interactive Preview",
     "title": "How long does your daily commitment take?",
