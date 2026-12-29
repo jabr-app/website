@@ -54,9 +54,15 @@ const t = getDictionary(lang);
         <article class="card">
           <h2>{t.download.apkTitle}</h2>
           <p style="margin-block-end:1.5rem;">{t.download.apkBody}</p>
-          <a class="btn btn--gold" href={SITE_CONFIG.githubReleasesUrl} rel="noopener noreferrer">
-            {t.download.apkBtn}
-          </a>
+          {SITE_CONFIG.isDirectApkPublished ? (
+            <a class="btn btn--gold" href={SITE_CONFIG.githubReleasesUrl} rel="noopener noreferrer">
+              {t.download.apkBtn}
+            </a>
+          ) : (
+            <span class="btn btn--secondary" aria-disabled="true" style="cursor:default;">
+              {t.download.apkPending}
+            </span>
+          )}
         </article>
       </div>
 

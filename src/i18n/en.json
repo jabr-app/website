@@ -204,8 +204,9 @@
     "playBtn": "Get it on Google Play",
     "playPending": "Coming soon to Google Play",
     "apkTitle": "Direct Signed APK",
-    "apkBody": "Published via GitHub Releases with SHA-256 verification for direct sideloading.",
+    "apkBody": "Published via an official public distribution repository with SHA-256 verification after Play Store launch.",
     "apkBtn": "View GitHub Releases",
+    "apkPending": "Available after Play Store launch",
     "specsTitle": "Technical Specifications",
     "specs": [
       "Package ID: com.jabr.app",

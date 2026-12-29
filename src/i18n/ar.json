@@ -204,8 +204,9 @@
     "playBtn": "متاح عبر Google Play",
     "playPending": "قيد الإطلاق على Google Play",
     "apkTitle": "التحميل المباشر (APK موقّع)",
-    "apkBody": "متاح عبر GitHub Releases مع بصمة التحقق SHA-256 لمن يفضلون التثبيت المباشر.",
+    "apkBody": "يُتاح التحميل المباشر الموقّع مع بصمة التحقق SHA-256 بعد إطلاق المتجر الرسمي.",
     "apkBtn": "صفحة الإصدارات على GitHub",
+    "apkPending": "متاح بعد إطلاق Google Play",
     "specsTitle": "المواصفات التقنية",
     "specs": [
       "معرّف الحزمة: com.jabr.app",
