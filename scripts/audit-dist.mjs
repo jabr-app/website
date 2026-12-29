@@ -4,6 +4,7 @@ import path from 'node:path';
 const distDir = path.resolve('dist');
 const requiredFiles = [
   'index.html',
+  '404.html',
   'ar/index.html',
   'en/index.html',
   'ar/privacy/index.html',
