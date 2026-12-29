@@ -13,27 +13,33 @@ const t = getDictionary(locale);
 <section class="section section--tinted">
   <div class="container faq-split">
     <figure class="quote-split" style="margin:0;">
-      <picture>
-        <source
-          srcset="/brand/jabr-quiet-atmosphere-1x.avif 1x, /brand/jabr-quiet-atmosphere-2x.avif 2x"
-          type="image/avif"
-        />
-        <source
-          srcset="/brand/jabr-quiet-atmosphere-1x.webp 1x, /brand/jabr-quiet-atmosphere-2x.webp 2x"
-          type="image/webp"
-        />
-        <img
-          src="/brand/jabr-quiet-atmosphere.jpg"
-          alt=""
-          width="640"
-          height="360"
-          loading="lazy"
-          decoding="async"
-          class="quote-split__img"
-        />
-      </picture>
-      <blockquote>{t.quote.text}</blockquote>
-      <figcaption>{t.quote.caption}</figcaption>
+      <div class="quote-split__phone">
+        <div class="phone-bezel phone-bezel--mini">
+          <picture>
+            <source
+              srcset="/screens/adhkar-1x.avif 1x, /screens/adhkar-2x.avif 2x"
+              type="image/avif"
+            />
+            <source
+              srcset="/screens/adhkar-1x.webp 1x, /screens/adhkar-2x.webp 2x"
+              type="image/webp"
+            />
+            <img
+              src="/screens/adhkar.jpg"
+              alt={t.quote.screenshotAlt}
+              width="360"
+              height="804"
+              loading="lazy"
+              decoding="async"
+              class="phone-bezel__img"
+            />
+          </picture>
+        </div>
+      </div>
+      <div class="quote-split__copy">
+        <blockquote>{t.quote.text}</blockquote>
+        <figcaption>{t.quote.caption}</figcaption>
+      </div>
     </figure>
 
     <div>

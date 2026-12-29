@@ -35,25 +35,27 @@ const t = getDictionary(locale);
       </div>
 
       <div class="pledge-visual">
-        <picture>
-          <source
-            srcset="/brand/jabr-privacy-sanctuary-1x.avif 1x, /brand/jabr-privacy-sanctuary-2x.avif 2x"
-            type="image/avif"
-          />
-          <source
-            srcset="/brand/jabr-privacy-sanctuary-1x.webp 1x, /brand/jabr-privacy-sanctuary-2x.webp 2x"
-            type="image/webp"
-          />
-          <img
-            src="/brand/jabr-privacy-sanctuary.jpg"
-            alt=""
-            width="560"
-            height="560"
-            loading="lazy"
-            decoding="async"
-            class="pledge-visual__img"
-          />
-        </picture>
+        <div class="phone-bezel phone-bezel--compact">
+          <picture>
+            <source
+              srcset="/screens/settings-1x.avif 1x, /screens/settings-2x.avif 2x"
+              type="image/avif"
+            />
+            <source
+              srcset="/screens/settings-1x.webp 1x, /screens/settings-2x.webp 2x"
+              type="image/webp"
+            />
+            <img
+              src="/screens/settings.jpg"
+              alt={t.privacyPledge.screenshotAlt}
+              width="360"
+              height="804"
+              loading="lazy"
+              decoding="async"
+              class="phone-bezel__img"
+            />
+          </picture>
+        </div>
       </div>
     </div>
   </div>

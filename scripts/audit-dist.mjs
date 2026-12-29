@@ -32,6 +32,7 @@ for (const rel of requiredFiles) {
 const MAX_CF_BYTES = 25 * 1024 * 1024;
 let totalBytes = 0;
 let fileCount = 0;
+let allHtml = '';
 
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -48,6 +49,7 @@ function walk(dir) {
       }
       if (entry.name.endsWith('.html')) {
         const html = fs.readFileSync(full, 'utf8');
+        allHtml += html;
         if (/fonts\.googleapis\.com|fonts\.gstatic\.com|googletagmanager\.com|google-analytics\.com/i.test(html)) {
           console.error(`[audit] External tracker or font CDN detected in ${full}`);
           failed = true;
@@ -71,6 +73,24 @@ function walk(dir) {
 }
 
 walk(distDir);
+
+// Verify zero orphaned/unused images in dist/brand and dist/screens
+for (const file of fs.readdirSync(path.join(distDir, 'brand'))) {
+  if (!allHtml.includes(`/brand/${file}`)) {
+    console.error(`[audit] Unused image in dist/brand: ${file}`);
+    failed = true;
+  }
+}
+const screenIds = new Set(
+  fs.readdirSync(path.join(distDir, 'screens')).map((f) => f.replace(/(-1x|-2x)?\.(avif|webp|jpg)$/i, ''))
+);
+for (const id of screenIds) {
+  if (!allHtml.includes(`/screens/${id}`) && !allHtml.includes(`data-id="${id}"`)) {
+    console.error(`[audit] Unused screenshot in dist/screens: ${id}`);
+    failed = true;
+  }
+}
+
 if (failed) process.exit(1);
 
 const totalMb = (totalBytes / (1024 * 1024)).toFixed(2);

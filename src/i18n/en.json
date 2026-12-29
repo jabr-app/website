@@ -126,6 +126,7 @@
     "title": "Privacy is the architecture",
     "body": "We permanently removed the internet permission from Jabr's Android manifest. All balances and logs stay strictly on-device in Room and DataStore.",
     "cta": "Read Full Privacy Policy",
+    "screenshotAlt": "Real screenshot of Jabr's Settings screen showing local city, calculation method, and permission controls",
     "stats": [
       { "value": "0", "label": "User accounts" },
       { "value": "0", "label": "Trackers or ads" },
@@ -134,7 +135,8 @@
   },
   "quote": {
     "text": "“The most beloved deeds to Allah are those done consistently, even if small.”",
-    "caption": "The Jabr philosophy: one calm, steady step each day until your balance is fulfilled."
+    "caption": "The Jabr philosophy: one calm, steady step each day until your balance is fulfilled.",
+    "screenshotAlt": "Real screenshot of Jabr's Adhkar screen showing morning, evening, and daily remembrances"
   },
   "faq": {
     "kicker": "Frequently Asked Questions",
