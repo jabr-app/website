@@ -482,28 +482,41 @@
   font-weight: 600;
 }
 
-/* GEO Citable Definition & Comparison Table */
+/* GEO Citable Definition & Comparison Table (Side-by-side on desktop) */
+.geo-split {
+  display: grid;
+  gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .geo-split {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: center;
+  }
+}
+
+.geo-split > * {
+  min-inline-size: 0;
+}
+
 .geo-summary {
-  max-inline-size: 54rem;
-  margin-block-end: clamp(2rem, 4vw, 3rem);
+  margin-block-end: 0;
 }
 
 .geo-summary__body {
-  font-size: clamp(1.0625rem, 1.8vw, 1.15rem);
-  line-height: 1.75;
+  font-size: clamp(0.975rem, 1.6vw, 1.0625rem);
+  line-height: 1.7;
   color: var(--color-text);
+  margin-block-end: 0.875rem;
 }
 
 .geo-summary__meta {
   display: inline-flex;
   gap: 0.45rem;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: var(--color-text-muted);
   margin: 0;
-}
-
-.compare-block h3 {
-  margin-block-end: 1rem;
 }
 
 .table-scroll {
@@ -690,9 +703,9 @@
 
 .pledge-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
-  gap: 0.875rem;
-  margin-block-start: 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.75rem;
+  margin-block-start: 1.5rem;
 }
 
 .pledge-stats > * {
@@ -700,40 +713,64 @@
 }
 
 .pledge-stat {
-  padding: 1rem 1.25rem;
+  padding: 0.875rem 1rem;
   border-radius: 1rem;
   background-color: rgba(230, 226, 216, 0.08);
   border: 1px solid rgba(230, 226, 216, 0.14);
+  font-size: 0.875rem;
 }
 
 .pledge-stat__val {
   display: block;
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   font-weight: 700;
   color: var(--brand-warm-gold-soft);
 }
 
-/* Interactive 4-Screen App Experience Showcase */
-.showcase-grid {
+/* Unified 2x2 Bento Product Showcase */
+.showcase-bento {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
-  gap: clamp(1rem, 2.5vw, 1.5rem);
+  grid-template-columns: 1fr;
+  gap: clamp(1rem, 2.2vw, 1.375rem);
+}
+
+@media (min-width: 44rem) {
+  .showcase-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.showcase-bento > * {
+  min-inline-size: 0;
 }
 
 .showcase-card {
-  display: flex;
-  flex-direction: column;
-  padding: 1.25rem;
+  container-type: inline-size;
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.125rem, 3.5cqi, 1.5rem);
   border-radius: var(--radius-card);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
 }
 
+@container (min-width: 26rem) {
+  .showcase-card {
+    grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.showcase-card__body {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
 .showcase-visual {
   display: grid;
   place-items: center;
-  block-size: 8.5rem;
-  margin-block-end: 1rem;
+  block-size: 8.25rem;
   padding: 1rem;
   border-radius: 1rem;
   background: linear-gradient(145deg, var(--brand-deep-emerald) 0%, #144937 100%);
@@ -744,18 +781,17 @@
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--color-gold-text);
-  margin-block-end: 0.35rem;
+  margin-block-end: 0.3rem;
 }
 
 .showcase-card h3 {
-  margin-block-end: 0.5rem;
+  margin-block-end: 0.45rem;
 }
 
 .showcase-card p {
   font-size: 0.9375rem;
   color: var(--color-text-muted);
-  margin-block-end: 1rem;
-  flex: 1 0 auto;
+  margin-block-end: 0.875rem;
 }
 
 .showcase-card__metric {
@@ -1018,29 +1054,39 @@
   color: var(--color-text-muted);
 }
 
-/* Spiritual Quote Split & Download Banner */
+/* Spiritual Quote + FAQ Desktop Split & Download Banner */
+.faq-split {
+  display: grid;
+  gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  align-items: start;
+}
+
+@media (min-width: 54rem) {
+  .faq-split {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+}
+
+.faq-split > * {
+  min-inline-size: 0;
+}
+
 .quote-split {
   display: grid;
-  gap: clamp(1.25rem, 3vw, 2rem);
-  align-items: center;
-  padding: clamp(1.25rem, 3.5vw, 2.25rem);
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
   border-radius: var(--radius-card);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-inline-start: 4px solid var(--brand-warm-sand-gold);
 }
 
-@media (min-width: 48rem) {
-  .quote-split {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
-  }
-}
-
 .quote-split blockquote {
-  margin: 0 0 0.75rem;
+  margin: 0;
   font-family: var(--font-spiritual);
-  font-size: clamp(1.3125rem, 2.8vw, 1.875rem);
-  line-height: 1.7;
+  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  line-height: 1.65;
   color: var(--color-text);
 }
 

@@ -36,81 +36,48 @@
   },
   "geoAnswer": {
     "kicker": "Clear Overview",
-    "title": "What is Jabr and how does it help track missed prayers (Qada)?",
-    "definition": "Jabr (جَبْر) is a free, 100% offline-first Native Android application (Android 8.0+) built to help Muslims estimate, organize, and steadily complete missed obligatory prayers (Qada) in calm privacy. Rather than showing intimidating raw totals or requiring cloud sign-ups, Jabr presents balances in natural human years and months, includes automatic menstrual excuse deduction for female users, and builds a realistic daily routine—either after each prayer or in a single evening session. Because android.permission.INTERNET is removed from the app manifest, all balances stay strictly on-device alongside an offline 10-method prayer engine and 28 languages.",
-    "updatedLabel": "Information last updated:",
-    "compareTitle": "How Jabr compares to typical prayer & habit trackers",
-    "compareCaption": "Architectural comparison between Jabr and standard cloud-based prayer trackers",
+    "title": "What is Jabr and how does it work?",
+    "definition": "Jabr (جَبْر) is a free, 100% offline-first Native Android app (Android 8.0+) built to help Muslims estimate, organize, and steadily complete missed prayers (Qada) in calm privacy. It converts raw totals into human years and months, deducts menstrual excuse days automatically, and includes an offline 10-method prayer engine across 28 languages with zero data leaving your device.",
+    "updatedLabel": "Updated:",
+    "compareTitle": "Quick Comparison",
+    "compareCaption": "Comparison between Jabr and typical cloud-based prayer trackers",
     "colCriteria": "Criteria",
     "colJabr": "Jabr (جَبْر)",
     "colOther": "Typical Trackers",
     "rows": [
-      { "criteria": "Network & Privacy", "jabr": "100% offline (INTERNET permission removed)", "other": "Network-enabled with analytics or ad SDKs" },
-      { "criteria": "Accounts & Storage", "jabr": "Zero accounts — local Room & DataStore only", "other": "Requires login or cloud database sync" },
-      { "criteria": "Qada Balance Format", "jabr": "Human years & months (e.g., 5 years, 4 months)", "other": "Overwhelming raw prayer or month counts" },
-      { "criteria": "Female Excuse Support", "jabr": "Automatic smart deduction + Excuse Mode freeze", "other": "Manual math or breaks user streaks" },
-      { "criteria": "Reminders & Logging", "jabr": "One-tap Done from offline notification + Streak Freeze", "other": "Generic alerts without guilt-free flexibility" },
-      { "criteria": "Cost & Ads", "jabr": "100% free and ad-free", "other": "Ads or recurring paid subscriptions" }
-    ]
-  },
-  "features": {
-    "kicker": "Quiet Luxury Ergonomics",
-    "title": "Everything you need for steady, peaceful progress",
-    "lead": "Instead of overwhelming totals or guilt-inducing alerts, Jabr focuses on realistic daily steps built around your real schedule.",
-    "items": [
-      {
-        "title": "Smart Qada Estimator",
-        "body": "Estimate years of missed prayers effortlessly—including automatic menstrual excuse deduction—displayed in human years and months rather than confusing raw numbers."
-      },
-      {
-        "title": "Offline Prayer Engine & Reminders",
-        "body": "Built-in astronomical calculator supporting 10 calculation methods and an offline city catalog, with a one-tap Done action straight from notifications."
-      },
-      {
-        "title": "Guilt-Free Flexibility",
-        "body": "Pray after each obligatory prayer or in a single evening session, with Excuse Mode and Streak Freeze days that protect your rhythm without pressure."
-      },
-      {
-        "title": "Privacy-Preserving Share Cards",
-        "body": "Celebrate milestones or share gentle reminders in luxury 9:16 and 1:1 cards that never reveal your remaining Qada count and require zero storage permissions."
-      },
-      {
-        "title": "Live Prayer Style Timer",
-        "body": "Choose between essential pillars or full Sunnahs and immediately see your daily time commitment in minutes and projected completion date."
-      },
-      {
-        "title": "Local-Only JSON Backups",
-        "body": "Your balances stay strictly on-device in Room and DataStore, with optional manual JSON export/import through Android's Storage Access Framework."
-      }
+      { "criteria": "Network & Accounts", "jabr": "100% offline, zero login or internet permission", "other": "Cloud accounts, telemetry & analytics" },
+      { "criteria": "Balance Display", "jabr": "Natural years & months (e.g., 5 yrs, 4 mos)", "other": "Overwhelming raw prayer or month counts" },
+      { "criteria": "Excuse & Consistency", "jabr": "Auto excuse deduction + guilt-free Streak Freeze", "other": "Manual math or broken streaks" },
+      { "criteria": "Cost & Ads", "jabr": "100% free and ad-free forever", "other": "Ads or recurring subscriptions" }
     ]
   },
   "showcase": {
-    "kicker": "Inside the App",
-    "title": "Four screens designed for calm clarity",
-    "lead": "Built around Quiet Luxury ergonomics with 48dp thumb-friendly targets, tabular numerals, and seamless RTL/LTR support.",
+    "kicker": "Quiet Luxury Ergonomics",
+    "title": "Everything you need for steady, peaceful progress",
+    "lead": "Four focused pillars crafted for one-handed 48dp thumb ergonomics without visual clutter or duplicate steps.",
     "screens": [
       {
-        "tag": "Smart Onboarding",
-        "title": "Natural Years & Months",
-        "desc": "Estimate missed prayers in human durations with automatic menstrual excuse deduction.",
+        "tag": "01 • Smart Onboarding",
+        "title": "Natural Years, Months & Excuse Math",
+        "desc": "Estimate missed years effortlessly with automatic female excuse deduction, formatted in human durations rather than raw totals.",
         "metric": "5 yrs, 4 mos"
       },
       {
-        "tag": "Prayer Style",
+        "tag": "02 • Prayer Style",
         "title": "Live Arkan & Sunnah Timer",
-        "desc": "Toggle Sunnah elements to see your real daily time commitment in minutes.",
+        "desc": "Toggle essential pillars or full Sunnahs to preview your real daily commitment in minutes and projected finish date.",
         "metric": "~2.1 min / prayer"
       },
       {
-        "tag": "Journey & Streak",
-        "title": "30-Day Heatmap + Freeze",
-        "desc": "Track monthly consistency with guilt-free Streak Freeze and Excuse Mode.",
+        "tag": "03 • Offline Engine & Journey",
+        "title": "Smart Reminders & 30-Day Heatmap",
+        "desc": "10-method offline prayer times with one-tap Done notifications, monthly heatmap tracking, Excuse Mode, and Streak Freeze.",
         "metric": "🌿 14-day streak • 🛡️ 2"
       },
       {
-        "tag": "Share Card Studio",
-        "title": "Zero-Exposure Milestones",
-        "desc": "Export 9:16 & 1:1 luxury cards that celebrate progress without ever revealing remaining Qada counts.",
+        "tag": "04 • Privacy & Portability",
+        "title": "Zero-Exposure Cards & JSON Backups",
+        "desc": "Export 9:16 & 1:1 milestone cards that never reveal remaining counts, plus optional manual SAF JSON backups on-device.",
         "metric": "0 storage permissions"
       }
     ]
@@ -118,10 +85,10 @@
   "calculator": {
     "kicker": "Interactive Preview",
     "title": "How long does your daily commitment take?",
-    "lead": "Adjust the sliders to preview a calm daily Qada plan using Jabr's core math (an estimate preview—the full calculator runs offline inside the app).",
-    "yearsLabel": "Estimated missed years",
-    "paceLabel": "Qada prayers per day",
-    "styleLabel": "Minutes per prayer",
+    "lead": "Adjust the sliders to preview a calm daily Qada plan using Jabr's core math.",
+    "yearsLabel": "Missed years",
+    "paceLabel": "Prayers / day",
+    "styleLabel": "Minutes / prayer",
     "yearsUnit": "yrs",
     "prayersUnit": "prayers / day",
     "minsUnit": "min",
@@ -131,13 +98,13 @@
   },
   "privacyPledge": {
     "kicker": "Absolute Privacy Pledge",
-    "title": "Privacy is not a toggle—it is the architecture",
-    "body": "Jabr explicitly removes `android.permission.INTERNET` at the manifest level. Your prayers, history, and personal journey remain strictly between you and Allah, never leaving your phone.",
+    "title": "Privacy is the architecture",
+    "body": "We permanently removed the internet permission from Jabr's Android manifest. All balances and logs stay strictly on-device in Room and DataStore.",
     "cta": "Read Full Privacy Policy",
     "stats": [
-      { "value": "0", "label": "Accounts or sign-ups" },
-      { "value": "0", "label": "Trackers, SDKs, or ads" },
-      { "value": "28", "label": "Offline app languages" }
+      { "value": "0", "label": "User accounts" },
+      { "value": "0", "label": "Trackers or ads" },
+      { "value": "28", "label": "Offline languages" }
     ]
   },
   "quote": {

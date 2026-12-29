@@ -12,7 +12,7 @@ const t = getDictionary(locale);
 ---
 
 <section class="section section--tinted">
-  <div class="container">
+  <div class="container geo-split">
     <div class="geo-summary">
       <span class="section-kicker">{t.geoAnswer.kicker}</span>
       <h2>{t.geoAnswer.title}</h2>
@@ -24,7 +24,7 @@ const t = getDictionary(locale);
     </div>
 
     <div class="compare-block">
-      <h3>{t.geoAnswer.compareTitle}</h3>
+      <h3 class="sr-only">{t.geoAnswer.compareTitle}</h3>
       <div class="table-scroll" tabindex="0" role="region" aria-label={t.geoAnswer.compareTitle}>
         <table class="compare-table">
           <caption class="sr-only">{t.geoAnswer.compareCaption}</caption>

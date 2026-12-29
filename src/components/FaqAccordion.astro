@@ -11,49 +11,47 @@ const t = getDictionary(locale);
 ---
 
 <section class="section section--tinted">
-  <div class="container">
-    <figure class="quote-split" style="margin:0 0 clamp(2.5rem, 5vw, 4rem);">
-      <div class="quote-split__text">
-        <blockquote>{t.quote.text}</blockquote>
-        <figcaption>{t.quote.caption}</figcaption>
-      </div>
-      <div class="quote-split__media">
-        <picture>
-          <source
-            srcset="/brand/jabr-quiet-atmosphere-1x.avif 1x, /brand/jabr-quiet-atmosphere-2x.avif 2x"
-            type="image/avif"
-          />
-          <source
-            srcset="/brand/jabr-quiet-atmosphere-1x.webp 1x, /brand/jabr-quiet-atmosphere-2x.webp 2x"
-            type="image/webp"
-          />
-          <img
-            src="/brand/jabr-quiet-atmosphere.jpg"
-            alt=""
-            width="640"
-            height="360"
-            loading="lazy"
-            decoding="async"
-            class="quote-split__img"
-          />
-        </picture>
-      </div>
+  <div class="container faq-split">
+    <figure class="quote-split" style="margin:0;">
+      <picture>
+        <source
+          srcset="/brand/jabr-quiet-atmosphere-1x.avif 1x, /brand/jabr-quiet-atmosphere-2x.avif 2x"
+          type="image/avif"
+        />
+        <source
+          srcset="/brand/jabr-quiet-atmosphere-1x.webp 1x, /brand/jabr-quiet-atmosphere-2x.webp 2x"
+          type="image/webp"
+        />
+        <img
+          src="/brand/jabr-quiet-atmosphere.jpg"
+          alt=""
+          width="640"
+          height="360"
+          loading="lazy"
+          decoding="async"
+          class="quote-split__img"
+        />
+      </picture>
+      <blockquote>{t.quote.text}</blockquote>
+      <figcaption>{t.quote.caption}</figcaption>
     </figure>
 
-    <div class="section-header">
-      <span class="section-kicker">{t.faq.kicker}</span>
-      <h2 id="faq-heading">{t.faq.title}</h2>
-    </div>
+    <div>
+      <div class="section-header" style="margin-block-end:1.5rem;">
+        <span class="section-kicker">{t.faq.kicker}</span>
+        <h2 id="faq-heading">{t.faq.title}</h2>
+      </div>
 
-    <div class="accordion" aria-labelledby="faq-heading">
-      {t.faq.items.map((item) => (
-        <details>
-          <summary>{item.q}</summary>
-          <div class="accordion__body">
-            <p style="margin:0;">{item.a}</p>
-          </div>
-        </details>
-      ))}
+      <div class="accordion" aria-labelledby="faq-heading">
+        {t.faq.items.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <div class="accordion__body">
+              <p style="margin:0;">{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
     </div>
   </div>
 </section>

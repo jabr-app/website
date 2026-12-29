@@ -16,15 +16,17 @@ const heatmapCells = [
 ];
 ---
 
-<section class="section section--tinted">
+<section class="section">
   <div class="container">
-    <header class="section-header">
-      <span class="section-kicker">{t.showcase.kicker}</span>
-      <h2>{t.showcase.title}</h2>
+    <header class="section-header section-header--wide">
+      <div>
+        <span class="section-kicker">{t.showcase.kicker}</span>
+        <h2>{t.showcase.title}</h2>
+      </div>
       <p class="section-lead">{t.showcase.lead}</p>
     </header>
 
-    <div class="showcase-grid">
+    <div class="showcase-bento">
       {t.showcase.screens.map((screen, idx) => (
         <article class="showcase-card">
           <div class="showcase-visual" aria-hidden="true">
@@ -60,10 +62,12 @@ const heatmapCells = [
             )}
           </div>
 
-          <span class="showcase-card__tag">{screen.tag}</span>
-          <h3>{screen.title}</h3>
-          <p>{screen.desc}</p>
-          <span class="showcase-card__metric tnum">{screen.metric}</span>
+          <div class="showcase-card__body">
+            <span class="showcase-card__tag">{screen.tag}</span>
+            <h3>{screen.title}</h3>
+            <p>{screen.desc}</p>
+            <span class="showcase-card__metric tnum">{screen.metric}</span>
+          </div>
         </article>
       ))}
     </div>
