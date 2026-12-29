@@ -8,9 +8,10 @@ export interface Props {
 
 const { locale } = Astro.props;
 const t = getDictionary(locale);
+const initial = t.showcase.screens[0];
 ---
 
-<section class="section">
+<section class="section" data-spotlight>
   <div class="container">
     <header class="section-header section-header--wide">
       <div>
@@ -20,53 +21,105 @@ const t = getDictionary(locale);
       <p class="section-lead">{t.showcase.lead}</p>
     </header>
 
-    <div class="showcase-bento">
-      {t.showcase.screens.map((screen) => (
-        <article class="showcase-card">
+    <div class="spotlight-layout">
+      <div
+        class="spotlight-tabs"
+        role="tablist"
+        aria-label={t.showcase.title}
+      >
+        {t.showcase.screens.map((screen, idx) => (
           <button
             type="button"
-            class="screen-thumb-btn"
-            data-screen-open
-            data-screen-id={screen.id}
-            data-screen-title={screen.title}
-            data-screen-alt={screen.alt}
-            aria-label={`${t.showcase.zoomHint} ${screen.title}`}
+            role="tab"
+            id={`tab-${screen.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-controls="spotlight-panel"
+            tabindex={idx === 0 ? 0 : -1}
+            class="spotlight-tab"
+            data-spotlight-tab
+            data-index={idx}
+            data-id={screen.id}
+            data-tag={screen.tag}
+            data-title={screen.title}
+            data-desc={screen.desc}
+            data-metric={screen.metric}
+            data-alt={screen.alt}
+          >
+            <span class="spotlight-tab__short">{screen.shortTitle}</span>
+            <span class="spotlight-tab__full">
+              <span class="spotlight-tab__tag">{screen.tag}</span>
+              <strong class="spotlight-tab__title">{screen.title}</strong>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div
+        id="spotlight-panel"
+        class="spotlight-stage"
+        role="tabpanel"
+        aria-labelledby={`tab-${initial.id}`}
+      >
+        <div class="spotlight-phone-wrap">
+          <button
+            type="button"
+            class="spotlight-phone-btn"
+            data-spotlight-zoom
+            data-zoom-prefix={t.showcase.zoomHint}
+            aria-label={`${t.showcase.zoomHint} ${initial.title}`}
           >
             <picture>
               <source
-                srcset={`/screens/${screen.id}-1x.avif 1x, /screens/${screen.id}-2x.avif 2x`}
+                data-src-avif
+                srcset={`/screens/${initial.id}-1x.avif 1x, /screens/${initial.id}-2x.avif 2x`}
                 type="image/avif"
               />
               <source
-                srcset={`/screens/${screen.id}-1x.webp 1x, /screens/${screen.id}-2x.webp 2x`}
+                data-src-webp
+                srcset={`/screens/${initial.id}-1x.webp 1x, /screens/${initial.id}-2x.webp 2x`}
                 type="image/webp"
               />
               <img
-                src={`/screens/${screen.id}.jpg`}
-                alt={screen.alt}
+                data-spotlight-img
+                src={`/screens/${initial.id}.jpg`}
+                alt={initial.alt}
                 width="360"
                 height="804"
                 loading="lazy"
                 decoding="async"
-                class="screen-thumb__img"
+                class="spotlight-phone__img"
               />
             </picture>
           </button>
+        </div>
 
-          <div class="showcase-card__body">
-            <span class="showcase-card__tag">{screen.tag}</span>
-            <h3>{screen.title}</h3>
-            <p>{screen.desc}</p>
-            <span class="showcase-card__metric tnum">{screen.metric}</span>
+        <div class="spotlight-caption">
+          <span class="showcase-card__tag" data-spotlight-tag>{initial.tag}</span>
+          <h3 data-spotlight-title>{initial.title}</h3>
+          <p data-spotlight-desc>{initial.desc}</p>
+          <div class="spotlight-footer-row">
+            <span class="showcase-card__metric tnum" data-spotlight-metric>{initial.metric}</span>
+            <div class="spotlight-nav-btns">
+              <button type="button" class="icon-btn" data-spotlight-prev aria-label={t.showcase.prevLabel}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points={locale === 'ar' ? '9 18 15 12 9 6' : '15 18 9 12 15 6'} />
+                </svg>
+              </button>
+              <button type="button" class="icon-btn" data-spotlight-next aria-label={t.showcase.nextLabel}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points={locale === 'ar' ? '15 18 9 12 15 6' : '9 18 15 12 9 6'} />
+                </svg>
+              </button>
+            </div>
           </div>
-        </article>
-      ))}
+        </div>
+      </div>
     </div>
   </div>
 
   <dialog id="screen-lightbox" class="screen-lightbox" closedby="any" aria-labelledby="lightbox-title">
     <form method="dialog" class="screen-lightbox__bar">
-      <strong id="lightbox-title"></strong>
+      <strong id="lightbox-title">{initial.title}</strong>
       <button type="submit" class="icon-btn" aria-label={t.showcase.closeLabel}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18" />
@@ -75,26 +128,101 @@ const t = getDictionary(locale);
       </button>
     </form>
     <div class="screen-lightbox__frame">
-      <img id="lightbox-img" src="" alt="" width="720" height="1608" />
+      <img id="lightbox-img" src={`/screens/${initial.id}-2x.webp`} alt={initial.alt} width="720" height="1608" />
     </div>
   </dialog>
 </section>
 
 <script>
-  const dialog = document.querySelector<HTMLDialogElement>('#screen-lightbox');
-  const titleEl = document.querySelector<HTMLElement>('#lightbox-title');
-  const imgEl = document.querySelector<HTMLImageElement>('#lightbox-img');
+  const root = document.querySelector<HTMLElement>('[data-spotlight]');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-spotlight-tab]'));
+    const panel = root.querySelector<HTMLElement>('#spotlight-panel');
+    const avifSource = root.querySelector<HTMLSourceElement>('[data-src-avif]');
+    const webpSource = root.querySelector<HTMLSourceElement>('[data-src-webp]');
+    const imgEl = root.querySelector<HTMLImageElement>('[data-spotlight-img]');
+    const zoomBtn = root.querySelector<HTMLButtonElement>('[data-spotlight-zoom]');
+    const tagEl = root.querySelector<HTMLElement>('[data-spotlight-tag]');
+    const titleEl = root.querySelector<HTMLElement>('[data-spotlight-title]');
+    const descEl = root.querySelector<HTMLElement>('[data-spotlight-desc]');
+    const metricEl = root.querySelector<HTMLElement>('[data-spotlight-metric]');
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-spotlight-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-spotlight-next]');
 
-  document.querySelectorAll<HTMLButtonElement>('[data-screen-open]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.screenId;
-      const title = btn.dataset.screenTitle ?? '';
-      const alt = btn.dataset.screenAlt ?? title;
-      if (!dialog || !imgEl || !id) return;
+    const dialog = root.querySelector<HTMLDialogElement>('#screen-lightbox');
+    const lightboxTitle = root.querySelector<HTMLElement>('#lightbox-title');
+    const lightboxImg = root.querySelector<HTMLImageElement>('#lightbox-img');
+
+    let activeIndex = 0;
+
+    const activate = (index: number, moveFocus = false) => {
+      const safeIndex = (index + tabs.length) % tabs.length;
+      const tab = tabs[safeIndex];
+      if (!tab) return;
+      activeIndex = safeIndex;
+
+      tabs.forEach((t, i) => {
+        const selected = i === safeIndex;
+        t.setAttribute('aria-selected', selected ? 'true' : 'false');
+        t.tabIndex = selected ? 0 : -1;
+      });
+
+      const id = tab.dataset.id ?? 'balance';
+      const title = tab.dataset.title ?? '';
+      const alt = tab.dataset.alt ?? title;
+
+      if (panel) panel.setAttribute('aria-labelledby', tab.id);
+      if (avifSource) avifSource.srcset = `/screens/${id}-1x.avif 1x, /screens/${id}-2x.avif 2x`;
+      if (webpSource) webpSource.srcset = `/screens/${id}-1x.webp 1x, /screens/${id}-2x.webp 2x`;
+      if (imgEl) {
+        imgEl.src = `/screens/${id}.jpg`;
+        imgEl.alt = alt;
+      }
+      if (zoomBtn) {
+        const prefix = zoomBtn.dataset.zoomPrefix ?? '';
+        zoomBtn.setAttribute('aria-label', `${prefix} ${title}`.trim());
+      }
+      if (tagEl) tagEl.textContent = tab.dataset.tag ?? '';
       if (titleEl) titleEl.textContent = title;
-      imgEl.src = `/screens/${id}-2x.webp`;
-      imgEl.alt = alt;
+      if (descEl) descEl.textContent = tab.dataset.desc ?? '';
+      if (metricEl) metricEl.textContent = tab.dataset.metric ?? '';
+
+      if (moveFocus) tab.focus();
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(idx));
+      tab.addEventListener('keydown', (e) => {
+        const isRtl = document.documentElement.dir === 'rtl';
+        if (e.key === 'ArrowDown' || (e.key === 'ArrowRight' && !isRtl) || (e.key === 'ArrowLeft' && isRtl)) {
+          e.preventDefault();
+          activate(idx + 1, true);
+        } else if (e.key === 'ArrowUp' || (e.key === 'ArrowLeft' && !isRtl) || (e.key === 'ArrowRight' && isRtl)) {
+          e.preventDefault();
+          activate(idx - 1, true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          activate(0, true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          activate(tabs.length - 1, true);
+        }
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => activate(activeIndex - 1));
+    nextBtn?.addEventListener('click', () => activate(activeIndex + 1));
+
+    zoomBtn?.addEventListener('click', () => {
+      const tab = tabs[activeIndex];
+      const id = tab?.dataset.id ?? 'balance';
+      const title = tab?.dataset.title ?? '';
+      const alt = tab?.dataset.alt ?? title;
+      if (!dialog || !lightboxImg) return;
+      if (lightboxTitle) lightboxTitle.textContent = title;
+      lightboxImg.src = `/screens/${id}-2x.webp`;
+      lightboxImg.alt = alt;
       dialog.showModal();
     });
-  });
+  }
 </script>
