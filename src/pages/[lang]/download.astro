@@ -21,6 +21,21 @@ const t = getDictionary(lang);
         <p class="section-lead">{t.download.lead}</p>
       </header>
 
+      <div class="download-banner">
+        <picture>
+          <source srcset="/brand/jabr-og-card.webp" type="image/webp" />
+          <img
+            src="/brand/jabr-og-card.png"
+            alt={lang === 'ar' ? 'جَبْر — قضاء الصلوات الفائتة' : 'Jabr — Make Up Your Missed Prayers'}
+            width="1024"
+            height="500"
+            fetchpriority="high"
+            decoding="async"
+            class="download-banner__img"
+          />
+        </picture>
+      </div>
+
       <div class="grid-auto" style="margin-block-end:2rem;">
         <article class="card">
           <h2>{t.download.playTitle}</h2>

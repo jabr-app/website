@@ -39,8 +39,8 @@ const t = getDictionary(locale);
             {t.geoAnswer.rows.map((row) => (
               <tr>
                 <th scope="row">{row.criteria}</th>
-                <td class="col-jabr">{row.jabr}</td>
-                <td>{row.other}</td>
+                <td class="col-jabr" data-label={t.geoAnswer.colJabr}>{row.jabr}</td>
+                <td data-label={t.geoAnswer.colOther}>{row.other}</td>
               </tr>
             ))}
           </tbody>
