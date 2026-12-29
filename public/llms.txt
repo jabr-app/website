@@ -14,4 +14,4 @@
 - **Privacy Architecture:** `android.permission.INTERNET` is explicitly removed from `AndroidManifest.xml`; zero accounts, zero analytics SDKs, zero ads.
 - **Core Capabilities:** Smart Qada estimator (Y/M/D natural durations + female menstrual excuse deduction), live Arkan/Sunnah prayer timer, offline astronomical prayer times (10 methods), background notification `[Done]` logging, Streak Freeze & Excuse Mode, 28 offline languages, and zero-permission Share Card Studio.
 - **Organization:** https://github.com/jabr-app
-- **Contact:** support@jabr-app.pages.dev
+- **Contact:** ahmedelsheha@gmail.com

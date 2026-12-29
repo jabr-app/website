@@ -32,4 +32,4 @@ Jabr only uses minimal, strictly local system permissions:
 - Generated Share Cards never display remaining Qada counts or missed years.
 
 ## 5. Contact
-For privacy questions, please reach out to: `support@jabr-app.pages.dev`.
+For privacy questions, please reach out to: `ahmedelsheha@gmail.com`.

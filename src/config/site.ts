@@ -12,6 +12,6 @@ export const SITE_CONFIG = {
   githubWebsiteUrl: 'https://github.com/jabr-app/website',
   playStoreUrl: 'https://play.google.com/store/apps/details?id=com.jabr.app',
   githubReleasesUrl: 'https://github.com/jabr-app/android/releases/latest',
-  supportEmail: 'support@jabr-app.pages.dev',
+  supportEmail: 'ahmedelsheha@gmail.com',
   isStorePublished: false,
 } as const;
