@@ -81,13 +81,47 @@ for (const file of fs.readdirSync(path.join(distDir, 'brand'))) {
     failed = true;
   }
 }
-const screenIds = new Set(
-  fs.readdirSync(path.join(distDir, 'screens')).map((f) => f.replace(/(-1x|-2x)?\.(avif|webp|jpg)$/i, ''))
-);
-for (const id of screenIds) {
-  if (!allHtml.includes(`/screens/${id}`) && !allHtml.includes(`data-id="${id}"`)) {
-    console.error(`[audit] Unused screenshot in dist/screens: ${id}`);
+const screenLocales = ['en', 'ar'];
+const screenIdMap = {};
+for (const loc of screenLocales) {
+  const locDir = path.join(distDir, 'screens', loc);
+  if (!fs.existsSync(locDir)) {
+    console.error(`[audit] Missing localized screenshot folder: dist/screens/${loc}`);
     failed = true;
+    continue;
+  }
+  const ids = new Set(
+    fs.readdirSync(locDir).map((f) => f.replace(/(-1x|-2x)?\.(avif|webp|jpg)$/i, ''))
+  );
+  screenIdMap[loc] = ids;
+
+  const locIndexPath = path.join(distDir, loc, 'index.html');
+  const locHtml = fs.existsSync(locIndexPath) ? fs.readFileSync(locIndexPath, 'utf8') : '';
+  const wrongLoc = loc === 'ar' ? 'en' : 'ar';
+  if (locHtml.includes(`/screens/${wrongLoc}/`)) {
+    console.error(`[audit] Cross-locale screenshot leak detected in ${loc}/index.html`);
+    failed = true;
+  }
+  for (const id of ids) {
+    if (!locHtml.includes(`/screens/${loc}/${id}`) && !locHtml.includes(`data-id="${id}"`)) {
+      console.error(`[audit] Unused screenshot in dist/screens/${loc}: ${id}`);
+      failed = true;
+    }
+  }
+}
+
+if (screenIdMap.en && screenIdMap.ar) {
+  for (const id of screenIdMap.en) {
+    if (!screenIdMap.ar.has(id)) {
+      console.error(`[audit] Screenshot "${id}" missing in dist/screens/ar`);
+      failed = true;
+    }
+  }
+  for (const id of screenIdMap.ar) {
+    if (!screenIdMap.en.has(id)) {
+      console.error(`[audit] Screenshot "${id}" missing in dist/screens/en`);
+      failed = true;
+    }
   }
 }
 

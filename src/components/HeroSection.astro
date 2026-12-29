@@ -51,15 +51,15 @@ const t = getDictionary(locale);
       <div class="phone-bezel">
         <picture>
           <source
-            srcset="/screens/today-1x.avif 1x, /screens/today-2x.avif 2x"
+            srcset={`/screens/${locale}/today-1x.avif 1x, /screens/${locale}/today-2x.avif 2x`}
             type="image/avif"
           />
           <source
-            srcset="/screens/today-1x.webp 1x, /screens/today-2x.webp 2x"
+            srcset={`/screens/${locale}/today-1x.webp 1x, /screens/${locale}/today-2x.webp 2x`}
             type="image/webp"
           />
           <img
-            src="/screens/today.jpg"
+            src={`/screens/${locale}/today.jpg`}
             alt={t.hero.screenshotAlt}
             width="360"
             height="804"

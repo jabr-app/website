@@ -17,15 +17,15 @@ const t = getDictionary(locale);
         <div class="phone-bezel phone-bezel--mini">
           <picture>
             <source
-              srcset="/screens/adhkar-1x.avif 1x, /screens/adhkar-2x.avif 2x"
+              srcset={`/screens/${locale}/adhkar-1x.avif 1x, /screens/${locale}/adhkar-2x.avif 2x`}
               type="image/avif"
             />
             <source
-              srcset="/screens/adhkar-1x.webp 1x, /screens/adhkar-2x.webp 2x"
+              srcset={`/screens/${locale}/adhkar-1x.webp 1x, /screens/${locale}/adhkar-2x.webp 2x`}
               type="image/webp"
             />
             <img
-              src="/screens/adhkar.jpg"
+              src={`/screens/${locale}/adhkar.jpg`}
               alt={t.quote.screenshotAlt}
               width="360"
               height="804"

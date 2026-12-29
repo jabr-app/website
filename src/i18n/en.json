@@ -44,17 +44,44 @@
   },
   "showcase": {
     "kicker": "Real App Screenshots",
-    "title": "Explore Jabr's calm screens up close",
-    "lead": "Live screenshots from Android across Jabr's Warm Ivory, Deep Emerald, and Obsidian Gold themes—select any screen to preview.",
+    "title": "Explore Jabr from first step to Settings",
+    "lead": "Live screenshots from Android showing onboarding, daily Qada planning, offline tools, and local privacy settings—select any screen to inspect.",
     "zoomHint": "Enlarge screen:",
     "prevLabel": "Previous screen",
     "nextLabel": "Next screen",
     "closeLabel": "Close",
     "screens": [
       {
+        "id": "welcome",
+        "shortTitle": "Step 1: Modules",
+        "tag": "01 • First Step",
+        "title": "Shape Your Sanctuary",
+        "desc": "Enable only the modules you need from the very first screen—Qada Prayers, Prayer & Qibla, Adhkar, Tasbih, or Holy Quran—100% offline.",
+        "metric": "Modular & 100% offline",
+        "alt": "Real screenshot of Jabr Step 1 welcome screen showing active module toggles in Warm Ivory"
+      },
+      {
+        "id": "calculator",
+        "shortTitle": "Smart Estimator",
+        "tag": "02 • Smart Calculator",
+        "title": "Estimate Missed Years Calmly",
+        "desc": "Calculate approximate missed prayers from age and consistency—with optional per-prayer tuning and automatic menstrual excuse deduction.",
+        "metric": "Natural Y/M/D estimation",
+        "alt": "Real screenshot of Jabr Smart Calculator onboarding step showing age, consistency, and starting estimate"
+      },
+      {
+        "id": "daily_plan",
+        "shortTitle": "Daily Plan",
+        "tag": "03 • Daily Pace",
+        "title": "Set a Sustainable Rhythm",
+        "desc": "Pick 5 to 30+ daily Qada prayers, see your exact daily minutes and projected finish date, and choose after-each-prayer or single session.",
+        "metric": "Live pace & finish date",
+        "alt": "Real screenshot of Jabr Daily Pace onboarding step showing daily prayer target slider and routine selection"
+      },
+      {
         "id": "balance",
         "shortTitle": "Balance",
-        "tag": "01 • Balance & Years",
+        "tag": "04 • Balance & Years",
         "title": "Natural Years, Months & Smart Editing",
         "desc": "View remaining balances per prayer in human years and months with projected finish dates and quiet +1 missed-today logging.",
         "metric": "Natural Y/M/D format",
@@ -63,7 +90,7 @@
       {
         "id": "times",
         "shortTitle": "Prayer Times",
-        "tag": "02 • Prayer Times & Qibla",
+        "tag": "05 • Prayer Times & Qibla",
         "title": "Offline Qibla Compass & Prayer Schedule",
         "desc": "Built-in astronomical engine supporting 10 calculation methods, Qibla bearing & distance to Makkah, and live next-prayer countdown.",
         "metric": "10 offline methods",
@@ -72,7 +99,7 @@
       {
         "id": "journey",
         "shortTitle": "Journey",
-        "tag": "03 • Journey & Heatmap",
+        "tag": "06 • Journey & Heatmap",
         "title": "4-Week Consistency & Spiritual Totals",
         "desc": "Track streaks, total rak'ahs, and sujood on an interactive 4-week calendar designed for steady progress without guilt.",
         "metric": "🌿 Streak + 28-day heatmap",
@@ -81,29 +108,38 @@
       {
         "id": "share_studio",
         "shortTitle": "Share Studio",
-        "tag": "04 • Share Card Studio",
+        "tag": "07 • Share Card Studio",
         "title": "Zero-Exposure Milestone Cards",
         "desc": "Export 9:16 & 1:1 luxury cards in 4 curated themes that celebrate milestones without ever revealing remaining Qada counts.",
         "metric": "0 exposure • 0 storage perms",
-        "alt": "Real screenshot of Jabr's Share Card Studio showing emerald milestone card and theme selector"
+        "alt": "Real screenshot of Jabr's Share Card Studio showing milestone card preview and 4 curated theme swatches"
       },
       {
         "id": "quran",
         "shortTitle": "Quran",
-        "tag": "05 • Noble Quran",
+        "tag": "08 • Noble Quran",
         "title": "Offline Daily Quran Wird & Bookmarks",
-        "desc": "Track your daily Quran reading target, surahs, juz, and bookmarks offline inside the serene Deep Emerald sanctuary theme.",
+        "desc": "Track your daily Quran reading target, 114 surahs, 30 juz, and bookmarks completely offline with instant resume.",
         "metric": "Built-in offline Quran",
-        "alt": "Real screenshot of Jabr's Quran screen in Deep Emerald dark mode showing surahs and daily reading progress"
+        "alt": "Real screenshot of Jabr's Holy Quran screen showing Al-Faatiha resume card and surah index"
       },
       {
         "id": "tasbih",
         "shortTitle": "Tasbih",
-        "tag": "06 • Tasbih & Adhkar",
-        "title": "Tactile Digital Tasbih & Daily Adhkar",
-        "desc": "Serene Obsidian & Gold digital tasbih beads alongside morning, evening, and custom personal duas—completely ad-free.",
+        "tag": "09 • Tasbih & Dhikr",
+        "title": "Tactile Digital Tasbih Beads",
+        "desc": "Serene circular tasbih counter with daily dhikr totals and one-tap reset—crafted for calm remembrance with zero ads.",
         "metric": "28 languages • 0 ads",
-        "alt": "Real screenshot of Jabr's digital Tasbih screen in dark mode showing golden prayer beads"
+        "alt": "Real screenshot of Jabr's digital Tasbih screen showing emerald-and-gold interactive bead counter"
+      },
+      {
+        "id": "settings_data",
+        "shortTitle": "Backup & Theme",
+        "tag": "10 • Data & App Lock",
+        "title": "Themes, Language, Lock & JSON Backup",
+        "desc": "Switch themes or 28 languages instantly, enable biometric App Lock, export local SAF JSON backups, or redo your setup anytime.",
+        "metric": "SAF JSON backup + App Lock",
+        "alt": "Real screenshot of Jabr's App & Data Settings showing Dark Mode, Appearance, Language, App Lock, Backup, and Redo Setup"
       }
     ]
   },

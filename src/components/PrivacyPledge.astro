@@ -38,15 +38,15 @@ const t = getDictionary(locale);
         <div class="phone-bezel phone-bezel--compact">
           <picture>
             <source
-              srcset="/screens/settings-1x.avif 1x, /screens/settings-2x.avif 2x"
+              srcset={`/screens/${locale}/settings-1x.avif 1x, /screens/${locale}/settings-2x.avif 2x`}
               type="image/avif"
             />
             <source
-              srcset="/screens/settings-1x.webp 1x, /screens/settings-2x.webp 2x"
+              srcset={`/screens/${locale}/settings-1x.webp 1x, /screens/${locale}/settings-2x.webp 2x`}
               type="image/webp"
             />
             <img
-              src="/screens/settings.jpg"
+              src={`/screens/${locale}/settings.jpg`}
               alt={t.privacyPledge.screenshotAlt}
               width="360"
               height="804"

@@ -11,7 +11,7 @@ const t = getDictionary(locale);
 const initial = t.showcase.screens[0];
 ---
 
-<section class="section" data-spotlight>
+<section class="section" data-spotlight data-locale={locale}>
   <div class="container">
     <header class="section-header section-header--wide">
       <div>
@@ -71,17 +71,17 @@ const initial = t.showcase.screens[0];
             <picture>
               <source
                 data-src-avif
-                srcset={`/screens/${initial.id}-1x.avif 1x, /screens/${initial.id}-2x.avif 2x`}
+                srcset={`/screens/${locale}/${initial.id}-1x.avif 1x, /screens/${locale}/${initial.id}-2x.avif 2x`}
                 type="image/avif"
               />
               <source
                 data-src-webp
-                srcset={`/screens/${initial.id}-1x.webp 1x, /screens/${initial.id}-2x.webp 2x`}
+                srcset={`/screens/${locale}/${initial.id}-1x.webp 1x, /screens/${locale}/${initial.id}-2x.webp 2x`}
                 type="image/webp"
               />
               <img
                 data-spotlight-img
-                src={`/screens/${initial.id}.jpg`}
+                src={`/screens/${locale}/${initial.id}.jpg`}
                 alt={initial.alt}
                 width="360"
                 height="804"
@@ -128,7 +128,7 @@ const initial = t.showcase.screens[0];
       </button>
     </form>
     <div class="screen-lightbox__frame">
-      <img id="lightbox-img" src={`/screens/${initial.id}-2x.webp`} alt={initial.alt} width="720" height="1608" />
+      <img id="lightbox-img" src={`/screens/${locale}/${initial.id}-2x.webp`} alt={initial.alt} width="720" height="1608" />
     </div>
   </dialog>
 </section>
@@ -136,6 +136,7 @@ const initial = t.showcase.screens[0];
 <script>
   const root = document.querySelector<HTMLElement>('[data-spotlight]');
   if (root) {
+    const locale = root.dataset.locale === 'ar' ? 'ar' : 'en';
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-spotlight-tab]'));
     const panel = root.querySelector<HTMLElement>('#spotlight-panel');
     const avifSource = root.querySelector<HTMLSourceElement>('[data-src-avif]');
@@ -167,15 +168,15 @@ const initial = t.showcase.screens[0];
         t.tabIndex = selected ? 0 : -1;
       });
 
-      const id = tab.dataset.id ?? 'balance';
+      const id = tab.dataset.id ?? 'welcome';
       const title = tab.dataset.title ?? '';
       const alt = tab.dataset.alt ?? title;
 
       if (panel) panel.setAttribute('aria-labelledby', tab.id);
-      if (avifSource) avifSource.srcset = `/screens/${id}-1x.avif 1x, /screens/${id}-2x.avif 2x`;
-      if (webpSource) webpSource.srcset = `/screens/${id}-1x.webp 1x, /screens/${id}-2x.webp 2x`;
+      if (avifSource) avifSource.srcset = `/screens/${locale}/${id}-1x.avif 1x, /screens/${locale}/${id}-2x.avif 2x`;
+      if (webpSource) webpSource.srcset = `/screens/${locale}/${id}-1x.webp 1x, /screens/${locale}/${id}-2x.webp 2x`;
       if (imgEl) {
-        imgEl.src = `/screens/${id}.jpg`;
+        imgEl.src = `/screens/${locale}/${id}.jpg`;
         imgEl.alt = alt;
       }
       if (zoomBtn) {
@@ -215,12 +216,12 @@ const initial = t.showcase.screens[0];
 
     zoomBtn?.addEventListener('click', () => {
       const tab = tabs[activeIndex];
-      const id = tab?.dataset.id ?? 'balance';
+      const id = tab?.dataset.id ?? 'welcome';
       const title = tab?.dataset.title ?? '';
       const alt = tab?.dataset.alt ?? title;
       if (!dialog || !lightboxImg) return;
       if (lightboxTitle) lightboxTitle.textContent = title;
-      lightboxImg.src = `/screens/${id}-2x.webp`;
+      lightboxImg.src = `/screens/${locale}/${id}-2x.webp`;
       lightboxImg.alt = alt;
       dialog.showModal();
     });
