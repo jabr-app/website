@@ -23,16 +23,7 @@
     ],
     "ctaPrimary": "Get Jabr for Android",
     "ctaSecondary": "Preview Daily Pace",
-    "preview": {
-      "headerDate": "Today's Wird • 5 Qada Prayers",
-      "ringLabel": "Daily Goal",
-      "remaining": "~14 mins remaining",
-      "slots": [
-        { "name": "After Dhuhr", "status": "Active now", "action": "+1 Done" },
-        { "name": "After Asr", "status": "Up next", "action": "2:30 PM" },
-        { "name": "After Fajr", "status": "Completed ✓", "action": "Done" }
-      ]
-    }
+    "screenshotAlt": "Real screenshot of Jabr's Today screen showing daily Qada progress ring and scheduled prayer slots"
   },
   "geoAnswer": {
     "kicker": "Clear Overview",
@@ -52,33 +43,43 @@
     ]
   },
   "showcase": {
-    "kicker": "Quiet Luxury Ergonomics",
+    "kicker": "Real App Screenshots",
     "title": "Everything you need for steady, peaceful progress",
-    "lead": "Four focused pillars crafted for one-handed 48dp thumb ergonomics without visual clutter or duplicate steps.",
+    "lead": "Live screenshots captured directly from Jabr on Android—tap any screen to inspect it full-size.",
+    "zoomHint": "Enlarge screenshot:",
+    "closeLabel": "Close",
     "screens": [
       {
-        "tag": "01 • Smart Onboarding",
-        "title": "Natural Years, Months & Excuse Math",
-        "desc": "Estimate missed years effortlessly with automatic female excuse deduction, formatted in human durations rather than raw totals.",
-        "metric": "5 yrs, 4 mos"
+        "id": "balance",
+        "tag": "01 • Balance & Years",
+        "title": "Natural Years, Months & Smart Editing",
+        "desc": "View remaining balances per prayer in human years and months with projected finish dates and quiet +1 missed-today logging.",
+        "metric": "Natural Y/M/D format",
+        "alt": "Real screenshot of Jabr's Balance screen showing per-prayer years and months remaining"
       },
       {
-        "tag": "02 • Prayer Style",
-        "title": "Live Arkan & Sunnah Timer",
-        "desc": "Toggle essential pillars or full Sunnahs to preview your real daily commitment in minutes and projected finish date.",
-        "metric": "~2.1 min / prayer"
+        "id": "times",
+        "tag": "02 • Prayer Times & Qibla",
+        "title": "Offline Qibla Compass & Prayer Schedule",
+        "desc": "Built-in astronomical engine supporting 10 calculation methods, Qibla bearing & distance to Makkah, and live next-prayer countdown.",
+        "metric": "10 offline methods",
+        "alt": "Real screenshot of Jabr's Prayer Times screen showing Qibla compass and daily prayer timetable"
       },
       {
-        "tag": "03 • Offline Engine & Journey",
-        "title": "Smart Reminders & 30-Day Heatmap",
-        "desc": "10-method offline prayer times with one-tap Done notifications, monthly heatmap tracking, Excuse Mode, and Streak Freeze.",
-        "metric": "🌿 14-day streak • 🛡️ 2"
+        "id": "journey",
+        "tag": "03 • Journey & Heatmap",
+        "title": "4-Week Consistency & Private Sharing",
+        "desc": "Track streaks, total rak'ahs, and sujood on an interactive calendar, and share milestone cards without exposing remaining Qada counts.",
+        "metric": "🌿 Streak + Zero-Exposure Share",
+        "alt": "Real screenshot of Jabr's Journey screen showing consistency streak and 4-week heatmap"
       },
       {
-        "tag": "04 • Privacy & Portability",
-        "title": "Zero-Exposure Cards & JSON Backups",
-        "desc": "Export 9:16 & 1:1 milestone cards that never reveal remaining counts, plus optional manual SAF JSON backups on-device.",
-        "metric": "0 storage permissions"
+        "id": "adhkar",
+        "tag": "04 • Adhkar & Duas",
+        "title": "Morning, Evening & Custom Duas",
+        "desc": "Serene daily Adhkar hub with post-prayer remembrances, tasbih counter, and personal custom duas in an ad-free Quiet Luxury layout.",
+        "metric": "28 languages • 0 ads",
+        "alt": "Real screenshot of Jabr's Adhkar hub showing morning and evening remembrances"
       }
     ]
   },

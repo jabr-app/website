@@ -47,49 +47,28 @@ const t = getDictionary(locale);
       </div>
     </div>
 
-    <div>
-      <aside class="device-frame" aria-label={t.hero.preview.headerDate}>
-        <div class="device-frame__top">
-          <span>{t.hero.preview.headerDate}</span>
-          <span class="tnum" style="color:var(--brand-warm-gold-soft);">🌿 14</span>
-        </div>
-
-        <div class="device-ring-card">
-          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-            <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(230,226,216,0.18)" stroke-width="6" />
-            <circle
-              cx="32"
-              cy="32"
-              r="26"
-              fill="none"
-              stroke="#E6E2D8"
-              stroke-width="6"
-              stroke-dasharray="163.36"
-              stroke-dashoffset="65"
-              transform="rotate(-90 32 32)"
-            />
-            <text x="32" y="37" text-anchor="middle" fill="#E6E2D8" font-size="14" font-weight="700">60%</text>
-          </svg>
-          <div>
-            <strong style="display:block;font-size:1.0625rem;">{t.hero.preview.ringLabel}</strong>
-            <span class="tnum" style="font-size:0.875rem;color:rgba(230,226,216,0.78);">
-              {t.hero.preview.remaining}
-            </span>
-          </div>
-        </div>
-
-        <ul class="device-slot-list">
-          {t.hero.preview.slots.map((slot, idx) => (
-            <li class={`device-slot ${idx === 0 ? 'device-slot--active' : ''}`}>
-              <div>
-                <strong style="display:block;">{slot.name}</strong>
-                <span style="font-size:0.8125rem;color:rgba(230,226,216,0.7);">{slot.status}</span>
-              </div>
-              <span class="device-slot__badge tnum">{slot.action}</span>
-            </li>
-          ))}
-        </ul>
-      </aside>
+    <div class="hero__device">
+      <div class="phone-bezel">
+        <picture>
+          <source
+            srcset="/screens/today-1x.avif 1x, /screens/today-2x.avif 2x"
+            type="image/avif"
+          />
+          <source
+            srcset="/screens/today-1x.webp 1x, /screens/today-2x.webp 2x"
+            type="image/webp"
+          />
+          <img
+            src="/screens/today.jpg"
+            alt={t.hero.screenshotAlt}
+            width="360"
+            height="804"
+            fetchpriority="high"
+            decoding="async"
+            class="phone-bezel__img"
+          />
+        </picture>
+      </div>
     </div>
   </div>
 </section>

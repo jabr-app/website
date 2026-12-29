@@ -8,12 +8,6 @@ export interface Props {
 
 const { locale } = Astro.props;
 const t = getDictionary(locale);
-const heatmapCells = [
-  1, 2, 2, 1, 3, 2, 0,
-  2, 3, 2, 1, 2, 3, 2,
-  1, 2, 3, 3, 2, 1, 2,
-  3, 2, 2, 1, 3, 3, 2,
-];
 ---
 
 <section class="section">
@@ -27,40 +21,37 @@ const heatmapCells = [
     </header>
 
     <div class="showcase-bento">
-      {t.showcase.screens.map((screen, idx) => (
+      {t.showcase.screens.map((screen) => (
         <article class="showcase-card">
-          <div class="showcase-visual" aria-hidden="true">
-            {idx === 0 && (
-              <div class="mini-ui mini-ui--bars">
-                <span class="mini-pill">Y / M / D</span>
-                <div class="mini-bar"><span style="inline-size:78%;"></span></div>
-                <div class="mini-bar"><span style="inline-size:52%;"></span></div>
-              </div>
-            )}
-            {idx === 1 && (
-              <div class="mini-ui mini-ui--toggles">
-                <div class="mini-row"><span></span><i class="is-on"></i></div>
-                <div class="mini-row"><span></span><i class="is-on"></i></div>
-                <div class="mini-row"><span></span><i></i></div>
-              </div>
-            )}
-            {idx === 2 && (
-              <div class="mini-ui mini-ui--heatmap">
-                {heatmapCells.map((lvl) => (
-                  <span class={`heat heat--${lvl}`}></span>
-                ))}
-              </div>
-            )}
-            {idx === 3 && (
-              <div class="mini-ui mini-ui--share">
-                <div class="share-preview-card">
-                  <span class="share-preview-card__dot"></span>
-                  <span class="share-preview-card__line"></span>
-                  <span class="share-preview-card__line short"></span>
-                </div>
-              </div>
-            )}
-          </div>
+          <button
+            type="button"
+            class="screen-thumb-btn"
+            data-screen-open
+            data-screen-id={screen.id}
+            data-screen-title={screen.title}
+            data-screen-alt={screen.alt}
+            aria-label={`${t.showcase.zoomHint} ${screen.title}`}
+          >
+            <picture>
+              <source
+                srcset={`/screens/${screen.id}-1x.avif 1x, /screens/${screen.id}-2x.avif 2x`}
+                type="image/avif"
+              />
+              <source
+                srcset={`/screens/${screen.id}-1x.webp 1x, /screens/${screen.id}-2x.webp 2x`}
+                type="image/webp"
+              />
+              <img
+                src={`/screens/${screen.id}.jpg`}
+                alt={screen.alt}
+                width="360"
+                height="804"
+                loading="lazy"
+                decoding="async"
+                class="screen-thumb__img"
+              />
+            </picture>
+          </button>
 
           <div class="showcase-card__body">
             <span class="showcase-card__tag">{screen.tag}</span>
@@ -72,4 +63,38 @@ const heatmapCells = [
       ))}
     </div>
   </div>
+
+  <dialog id="screen-lightbox" class="screen-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <form method="dialog" class="screen-lightbox__bar">
+      <strong id="lightbox-title"></strong>
+      <button type="submit" class="icon-btn" aria-label={t.showcase.closeLabel}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </form>
+    <div class="screen-lightbox__frame">
+      <img id="lightbox-img" src="" alt="" width="720" height="1608" />
+    </div>
+  </dialog>
 </section>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#screen-lightbox');
+  const titleEl = document.querySelector<HTMLElement>('#lightbox-title');
+  const imgEl = document.querySelector<HTMLImageElement>('#lightbox-img');
+
+  document.querySelectorAll<HTMLButtonElement>('[data-screen-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.screenId;
+      const title = btn.dataset.screenTitle ?? '';
+      const alt = btn.dataset.screenAlt ?? title;
+      if (!dialog || !imgEl || !id) return;
+      if (titleEl) titleEl.textContent = title;
+      imgEl.src = `/screens/${id}-2x.webp`;
+      imgEl.alt = alt;
+      dialog.showModal();
+    });
+  });
+</script>
