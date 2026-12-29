@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   appNameAr: 'جَبْر',
   appNameEn: 'Jabr',
   packageId: 'com.jabr.app',
-  appVersion: '2.0.0',
+  appVersion: '1.0.0',
   minAndroidVersion: 'Android 8.0 (API 26)',
   publishedDate: '2026-12-29',
   lastUpdated: '2026-12-29',

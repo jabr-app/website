@@ -13,7 +13,7 @@
     "switchLangLabel": "العربية"
   },
   "hero": {
-    "kicker": "Jabr • Version 2.0",
+    "kicker": "Jabr • Version 1.0",
     "title": "Your calm companion for completing missed prayers",
     "subtitle": "Estimate missed prayers in natural years and months, set a sustainable daily pace, and log quietly—with zero accounts, zero ads, and zero internet permissions.",
     "trust": [
@@ -200,7 +200,7 @@
     "title": "Download Jabr",
     "lead": "Begin your calm journey of completing missed prayers—free, offline, and private.",
     "playTitle": "Google Play Store",
-    "playBody": "Automatic updates and Play Store verification (v2.0.0 — Android 8.0+).",
+    "playBody": "Automatic updates and Play Store verification (v1.0.0 — Android 8.0+).",
     "playBtn": "Get it on Google Play",
     "playPending": "Coming soon to Google Play",
     "apkTitle": "Direct Signed APK",
