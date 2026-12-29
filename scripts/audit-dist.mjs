@@ -16,6 +16,7 @@ const requiredFiles = [
   '_headers',
   '_redirects',
   'robots.txt',
+  'llms.txt',
   'sitemap-index.xml',
   '.well-known/assetlinks.json',
 ];
@@ -50,6 +51,19 @@ function walk(dir) {
         if (/fonts\.googleapis\.com|fonts\.gstatic\.com|googletagmanager\.com|google-analytics\.com/i.test(html)) {
           console.error(`[audit] External tracker or font CDN detected in ${full}`);
           failed = true;
+        }
+        const ldMatches = html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi);
+        for (const match of ldMatches) {
+          try {
+            const parsed = JSON.parse(match[1]);
+            if (!parsed['@context'] || (!parsed['@type'] && !Array.isArray(parsed['@graph']))) {
+              console.error(`[audit] Invalid JSON-LD structure in ${full}`);
+              failed = true;
+            }
+          } catch (err) {
+            console.error(`[audit] Malformed JSON-LD in ${full}: ${err.message}`);
+            failed = true;
+          }
         }
       }
     }

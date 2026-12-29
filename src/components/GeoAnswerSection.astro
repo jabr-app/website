@@ -1,0 +1,51 @@
+---
+import { type Locale } from '../i18n/catalog';
+import { getDictionary } from '../i18n/utils';
+import { SITE_CONFIG } from '../config/site';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<section class="section section--tinted">
+  <div class="container">
+    <div class="geo-summary">
+      <span class="section-kicker">{t.geoAnswer.kicker}</span>
+      <h2>{t.geoAnswer.title}</h2>
+      <p class="geo-summary__body">{t.geoAnswer.definition}</p>
+      <p class="geo-summary__meta tnum">
+        <span>{t.geoAnswer.updatedLabel}</span>
+        <time datetime={SITE_CONFIG.lastUpdated}>{SITE_CONFIG.lastUpdated}</time>
+      </p>
+    </div>
+
+    <div class="compare-block">
+      <h3>{t.geoAnswer.compareTitle}</h3>
+      <div class="table-scroll" tabindex="0" role="region" aria-label={t.geoAnswer.compareTitle}>
+        <table class="compare-table">
+          <caption class="sr-only">{t.geoAnswer.compareCaption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t.geoAnswer.colCriteria}</th>
+              <th scope="col" class="col-jabr">{t.geoAnswer.colJabr}</th>
+              <th scope="col">{t.geoAnswer.colOther}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {t.geoAnswer.rows.map((row) => (
+              <tr>
+                <th scope="row">{row.criteria}</th>
+                <td class="col-jabr">{row.jabr}</td>
+                <td>{row.other}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

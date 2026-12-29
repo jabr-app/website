@@ -421,6 +421,74 @@
   font-weight: 600;
 }
 
+/* GEO Citable Definition & Comparison Table */
+.geo-summary {
+  max-inline-size: 54rem;
+  margin-block-end: clamp(2rem, 4vw, 3rem);
+}
+
+.geo-summary__body {
+  font-size: clamp(1.0625rem, 1.8vw, 1.15rem);
+  line-height: 1.75;
+  color: var(--color-text);
+}
+
+.geo-summary__meta {
+  display: inline-flex;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.compare-block h3 {
+  margin-block-end: 1rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.compare-table {
+  inline-size: 100%;
+  min-inline-size: 36rem;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.compare-table th,
+.compare-table td {
+  padding-block: 0.95rem;
+  padding-inline: 1.125rem;
+  border-block-end: 1px solid var(--color-border);
+  vertical-align: top;
+  font-size: 0.9375rem;
+}
+
+.compare-table thead th {
+  background-color: var(--color-surface-muted);
+  font-weight: 700;
+}
+
+.compare-table tbody tr:last-child th,
+.compare-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.compare-table tbody th {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.compare-table .col-jabr {
+  color: var(--color-primary);
+  font-weight: 600;
+  background-color: color-mix(in srgb, var(--brand-emerald-green) 7%, transparent);
+}
+
 /* Cards & Bento Surfaces */
 .card {
   padding: clamp(1.25rem, 3vw, 1.75rem);

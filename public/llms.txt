@@ -1,0 +1,17 @@
+# Jabr (جَبْر)
+> Jabr is a 100% offline-first, zero-account, ad-free Native Android application (package: com.jabr.app) built with Kotlin and Jetpack Compose to help Muslims estimate, organize, and steadily complete missed prayers (Qada) with complete on-device privacy.
+
+## Canonical Pages
+- [Arabic Home (العربية)](https://jabr-app.pages.dev/ar/): Overview, smart Qada pace preview calculator, features, privacy pledge, and FAQ.
+- [English Home](https://jabr-app.pages.dev/en/): Full English overview, interactive Qada pace calculator, comparison table, and FAQ.
+- [Download Jabr](https://jabr-app.pages.dev/en/download/): Android 8.0+ (API 26) installation options and technical specifications.
+- [Privacy Policy (English)](https://jabr-app.pages.dev/en/privacy/): Google Play Data Safety aligned disclosure confirming zero data collection and zero internet permission.
+- [سياسة الخصوصية (العربية)](https://jabr-app.pages.dev/ar/privacy/): بيان الخصوصية الكامل لتطبيق جبر.
+- [Release Changelog](https://jabr-app.pages.dev/en/changelog/): Versioned release history.
+
+## Key Facts
+- **Platform:** Native Android 8.0+ (API 26+), Kotlin, Jetpack Compose, Material 3, Room SQLite, Preferences DataStore.
+- **Privacy Architecture:** `android.permission.INTERNET` is explicitly removed from `AndroidManifest.xml`; zero accounts, zero analytics SDKs, zero ads.
+- **Core Capabilities:** Smart Qada estimator (Y/M/D natural durations + female menstrual excuse deduction), live Arkan/Sunnah prayer timer, offline astronomical prayer times (10 methods), background notification `[Done]` logging, Streak Freeze & Excuse Mode, 28 offline languages, and zero-permission Share Card Studio.
+- **Organization:** https://github.com/jabr-app
+- **Contact:** support@jabr-app.pages.dev

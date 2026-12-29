@@ -34,6 +34,25 @@
       ]
     }
   },
+  "geoAnswer": {
+    "kicker": "Clear Overview",
+    "title": "What is Jabr and how does it help track missed prayers (Qada)?",
+    "definition": "Jabr (جَبْر) is a free, 100% offline-first Native Android application (Android 8.0+) built to help Muslims estimate, organize, and steadily complete missed obligatory prayers (Qada) in calm privacy. Rather than showing intimidating raw totals or requiring cloud sign-ups, Jabr presents balances in natural human years and months, includes automatic menstrual excuse deduction for female users, and builds a realistic daily routine—either after each prayer or in a single evening session. Because android.permission.INTERNET is removed from the app manifest, all balances stay strictly on-device alongside an offline 10-method prayer engine and 28 languages.",
+    "updatedLabel": "Information last updated:",
+    "compareTitle": "How Jabr compares to typical prayer & habit trackers",
+    "compareCaption": "Architectural comparison between Jabr and standard cloud-based prayer trackers",
+    "colCriteria": "Criteria",
+    "colJabr": "Jabr (جَبْر)",
+    "colOther": "Typical Trackers",
+    "rows": [
+      { "criteria": "Network & Privacy", "jabr": "100% offline (INTERNET permission removed)", "other": "Network-enabled with analytics or ad SDKs" },
+      { "criteria": "Accounts & Storage", "jabr": "Zero accounts — local Room & DataStore only", "other": "Requires login or cloud database sync" },
+      { "criteria": "Qada Balance Format", "jabr": "Human years & months (e.g., 5 years, 4 months)", "other": "Overwhelming raw prayer or month counts" },
+      { "criteria": "Female Excuse Support", "jabr": "Automatic smart deduction + Excuse Mode freeze", "other": "Manual math or breaks user streaks" },
+      { "criteria": "Reminders & Logging", "jabr": "One-tap Done from offline notification + Streak Freeze", "other": "Generic alerts without guilt-free flexibility" },
+      { "criteria": "Cost & Ads", "jabr": "100% free and ad-free", "other": "Ads or recurring paid subscriptions" }
+    ]
+  },
   "features": {
     "kicker": "Quiet Luxury Ergonomics",
     "title": "Everything you need for steady, peaceful progress",

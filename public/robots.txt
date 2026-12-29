@@ -1,3 +1,24 @@
+# Jabr (جَبْر) — Search & AI Crawler Policy
+# Allow classic search engines and AI search/citability bots full access to public pages.
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: *
 Allow: /
 
